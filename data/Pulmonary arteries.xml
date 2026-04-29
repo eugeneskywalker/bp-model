@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Pulmonary_arteries" name="Pulmonary arteries" timeUnits="second">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Pulmonary arteries module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">Describes pulmonary arteries reservoir characterized by the pressure <i>P<sub>AR</sub>
+              </i>, volume <i>V<sub>AR</sub>
+              </i>, unstressed volume <i>w<sub>AR</sub>
+              </i>, elastance <i>G<sub>AR</sub>
+              </i>, and blood flow through the pulmonary microvessels <i>F<sub>ARVR</sub>
+              </i>.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+            </span>
+          </li>
+        </ol>
+        <p>
+          <span style="font-family: Arial;"> </span>
+        </p>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfFunctionDefinitions>
+      <functionDefinition id="mass_elasticity">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>e</ci>
+            </bvar>
+            <bvar>
+              <ci>m</ci>
+            </bvar>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <cn>29.97</cn>
+                <apply>
+                  <power/>
+                  <ci>m</ci>
+                  <cn>0.75</cn>
+                </apply>
+              </apply>
+              <ci>e</ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="mass_volume">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>v</ci>
+            </bvar>
+            <bvar>
+              <ci>m</ci>
+            </bvar>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <ci>m</ci>
+                <cn>70</cn>
+              </apply>
+              <ci>v</ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+    </listOfFunctionDefinitions>
+    <listOfUnitDefinitions>
+      <unitDefinition id="mL_s" name="mL∙s">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg_per_mL" name="mmHg/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg_s_per_mL" name="mmHg∙s/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_s" name="1/s">
+        <listOfUnits>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg" name="mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s_per_mmHg" name="mL/s/mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="cP" name="cP">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="1.0" scale="0"/>
+          <unit exponent="1" kind="second" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s" name="mL/s">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL" name="mL">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="true" id="A_18" name="A_18" units="mL_s" value="40.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Sympathetic sensitivity of the pulmonary arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_19" name="A_19" units="mmHg_s_per_mL" value="0.02">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Pulmonary arterial tone</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_ARVR" name="F_ARVR" units="mL_per_s" value="58.437335343965835">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood flow through pulmonary microvessels</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_HRAR" name="F_HRAR" units="mL_per_s" value="-0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood flow through the pulmonary valve</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="G_AR" name="G_AR" units="mmHg_per_mL" value="0.1872807117138057">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Pulmonary arterial elastance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="G_AR0" name="G_AR0" units="mmHg_per_mL" value="0.125">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Basic pulmonary arterial elastance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="H" name="H" units="per_s" value="1.3113587289620692">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Neurohumoral factor</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_AR" name="P_AR" units="mmHg" value="13.272962295770535">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Pulmonary arterial pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_VR" name="P_VR" units="mmHg" value="9.449914872181711">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Pulmonary venous pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_AR" name="V_AR" units="mL" value="157.62864580281968">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Pulmonary arterial blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Vis" name="Vis" units="cP" value="4.651024877801878">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood viscosity</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="Vis_norm" name="Vis_norm" units="cP" value="4.65">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Mean normal blood viscosity</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Y_ARVR" name="Y_ARVR" units="mL_per_s_per_mmHg" value="15.28890664440821">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Conductivity of pulmonary microvessels (venules, capillaries and arterioles)</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="m" name="m" units="kilogram" value="70.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Body weight</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="w_AR" name="w_AR" units="mL" value="86.75662607206543">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Unstressed volume of pulmonary arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="w_AR_nom" name="w_AR_nom" units="mL" value="139.2109752305482">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Nominal unstressed volume of pulmonary arteries</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation_12" variable="F_ARVR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <ci>Y_ARVR</ci>
+              <apply>
+                <divide/>
+                <ci>Vis</ci>
+                <ci>Vis_norm</ci>
+              </apply>
+            </apply>
+            <apply>
+              <minus/>
+              <ci>P_AR</ci>
+              <ci>P_VR</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_19" variable="G_AR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>mass_elasticity</ci>
+            <apply>
+              <plus/>
+              <ci>G_AR0</ci>
+              <apply>
+                <times/>
+                <ci>A_19</ci>
+                <ci>H</ci>
+              </apply>
+            </apply>
+            <ci>m</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_23" variable="w_AR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>w_AR_nom</ci>
+            <apply>
+              <times/>
+              <apply>
+                <ci>mass_volume</ci>
+                <ci>A_18</ci>
+                <ci>m</ci>
+              </apply>
+              <ci>H</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_6" variable="P_AR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>G_AR</ci>
+            <apply>
+              <minus/>
+              <ci>V_AR</ci>
+              <ci>w_AR</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_72" variable="V_AR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>F_HRAR</ci>
+            <ci>F_ARVR</ci>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="F_ARVR_port" comp:idRef="F_ARVR"/>
+      <comp:port comp:id="F_HRAR_port" comp:idRef="F_HRAR"/>
+      <comp:port comp:id="H_port" comp:idRef="H"/>
+      <comp:port comp:id="P_AR_port" comp:idRef="P_AR"/>
+      <comp:port comp:id="P_VR_port" comp:idRef="P_VR"/>
+      <comp:port comp:id="V_AR_port" comp:idRef="V_AR"/>
+      <comp:port comp:id="Vis_port" comp:idRef="Vis"/>
+      <comp:port comp:id="Y_ARVR_port" comp:idRef="Y_ARVR"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

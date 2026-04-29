@@ -1,0 +1,8 @@
+Searching for drug/PK/PD terms in: C:\Projects\bp-model\data\CVS model flat.xml
+Keywords (35): enalapril, enalaprilat, lisinopril, captopril, azilsartan, losartan, valsartan, olmesartan, sartan, amlodipine, nifedipine, felodipine, hydrochlorothiazide, furosemide, indapamide, drug, dose, _pk, pharmacokinetic, administration, oral, plasma_drug, _ka_, _ke_, _cl_, _vd_, bioavailability, absorption, elimination, inhibitor, inhibition, emax, ec50, imax, ic50
+
+Found 0 matches across the model
+======================================================================
+
+RESULT: no pre-existing drug or PK/PD components in the model
+        -> we will need to add a PK/PD layer from scratch

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Systemic_microvessels" name="Systemic microvessels" timeUnits="second">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Systemic microvessels module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">Calculates the conductivity of systemic microvessels (arterioles, capillaries and venules), <i>Y<sub>ALVL</sub>
+              </i>, depending on the body weight <i>m</i>, basic conductivity <i>Y</i>
+              <sub>
+                <i>ALVL</i>0</sub>, sympathetic sensitivity <i>A</i>
+              <sub>3</sub> to nervous and hormonal influences, oxygen-deficient sensitivity <i>A</i>
+              <sub>4</sub>, neurohumoral factor <i>H</i>, and the oxygen debt <i>DO</i>
+              <sub>2</sub>.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span> </span>
+          </li>
+        </ol>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfFunctionDefinitions>
+      <functionDefinition id="mass_conductivity">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>c</ci>
+            </bvar>
+            <bvar>
+              <ci>m</ci>
+            </bvar>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <cn>0.042</cn>
+                <apply>
+                  <power/>
+                  <ci>m</ci>
+                  <cn>0.75</cn>
+                </apply>
+              </apply>
+              <ci>c</ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+    </listOfFunctionDefinitions>
+    <listOfUnitDefinitions>
+      <unitDefinition id="mL_per_mmHg" name="mL/mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_s" name="1/s">
+        <listOfUnits>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_s_per_mmHg" name="1/s/mmHg">
+        <listOfUnits>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s_per_mmHg" name="mL/s/mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL" name="mL">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="true" id="A_3" name="A_3" units="mL_per_mmHg" value="0.1">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Sympathetic sensitivity of the systemic microvessels</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_4" name="A_4" units="per_s_per_mmHg" value="0.031537">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic microvessel sensitivity to oxygen debt</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="DO_2" name="DO_2" units="mL" value="10.820504981399063">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Oxygen debt</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="H" name="H" units="per_s" value="1.3113587289620692">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Neurohumoral factor</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Y_ALVL" name="Y_ALVL" units="mL_per_s_per_mmHg" value="1.598939460322561">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Conductivity of systemic microvessels (venules, capillaries and arterioles)</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="Y_ALVL0" name="Y_ALVL0" units="mL_per_s_per_mmHg" value="1.363">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Basic conductivity of systemic microvessels (arterioles, capillaries and venules)</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="m" name="m" units="kilogram" value="70.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Body weight</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation_16" variable="Y_ALVL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>mass_conductivity</ci>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <ci>Y_ALVL0</ci>
+                <apply>
+                  <times/>
+                  <ci>A_3</ci>
+                  <ci>H</ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci>A_4</ci>
+                <ci>DO_2</ci>
+              </apply>
+            </apply>
+            <ci>m</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="DO_2_port" comp:idRef="DO_2"/>
+      <comp:port comp:id="H_port" comp:idRef="H"/>
+      <comp:port comp:id="Y_ALVL_port" comp:idRef="Y_ALVL"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

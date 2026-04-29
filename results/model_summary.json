@@ -1,0 +1,1154 @@
+{
+  "model_info": {
+    "id": "CVS_model_flat",
+    "name": "CVS model flat",
+    "level": 3,
+    "version": 2,
+    "counts": {
+      "compartments": 0,
+      "species": 0,
+      "parameters": 302,
+      "reactions": 0,
+      "rate_rules": 24,
+      "assignment_rules": 85,
+      "algebraic_rules": 0,
+      "events": 10
+    }
+  },
+  "key_variables": {
+    "map": [
+      {
+        "id": "Aldosterone__ksi_map",
+        "name": "ksi_map",
+        "type": "parameter",
+        "value": 1.0,
+        "matched_keyword": "map"
+      },
+      {
+        "id": "Left_ventricle__MAP",
+        "name": "MAP",
+        "type": "parameter+rule",
+        "value": 90.02748164314643,
+        "matched_keyword": "map"
+      },
+      {
+        "id": "Nervous_system__alpha_map",
+        "name": "alpha_map",
+        "type": "parameter",
+        "value": 1.2263807696487161,
+        "matched_keyword": "map"
+      },
+      {
+        "id": "Pulmonary_arteries__P_AR",
+        "name": "P_AR",
+        "type": "parameter+rule",
+        "value": 13.272962295770535,
+        "matched_keyword": "p_a"
+      },
+      {
+        "id": "Right_ventricle__P_AR_D",
+        "name": "P_AR_D",
+        "type": "parameter",
+        "value": 12.082502181850268,
+        "matched_keyword": "p_a"
+      },
+      {
+        "id": "Right_ventricle__P_AR_S",
+        "name": "P_AR_S",
+        "type": "parameter",
+        "value": 18.564695127779643,
+        "matched_keyword": "p_a"
+      },
+      {
+        "id": "Systemic_arteries__P_AL",
+        "name": "P_AL",
+        "type": "parameter+rule",
+        "value": 89.816616158479,
+        "matched_keyword": "p_a"
+      }
+    ],
+    "hr": [
+      {
+        "id": "Glomerular_filtration__N_nephrons",
+        "name": "N_nephrons",
+        "type": "parameter",
+        "value": 2750000.0,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Left_ventricle__FS_threshold",
+        "name": "FS_threshold",
+        "type": "parameter",
+        "value": 20.0,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Left_ventricle__Heart_Rate",
+        "name": "Heart_Rate",
+        "type": "parameter+rule",
+        "value": 79.17209427520457,
+        "matched_keyword": "heart_rate"
+      },
+      {
+        "id": "Right_ventricle__FS_threshold",
+        "name": "FS_threshold",
+        "type": "parameter",
+        "value": 20.0,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__F_HRAR",
+        "name": "F_HRAR",
+        "type": "parameter+rule",
+        "value": -0.0,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__F_HRAR_p",
+        "name": "F_HRAR_p",
+        "type": "parameter",
+        "value": 514.084203026403,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__F_VLHR",
+        "name": "F_VLHR",
+        "type": "parameter+rule",
+        "value": 50.152527234518246,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__F_VLHR_ap",
+        "name": "F_VLHR_ap",
+        "type": "parameter",
+        "value": 358.62569727719415,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__F_VLHR_ep",
+        "name": "F_VLHR_ep",
+        "type": "parameter",
+        "value": 494.3659227703224,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__G_HR",
+        "name": "G_HR",
+        "type": "parameter",
+        "value": 0.0471,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__K_HRAR",
+        "name": "K_HRAR",
+        "type": "parameter",
+        "value": 0.0,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__K_VLHR",
+        "name": "K_VLHR",
+        "type": "parameter",
+        "value": 0.0,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__P_HR",
+        "name": "P_HR",
+        "type": "parameter+rule",
+        "value": 4.845085217332391,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__P_HR_D",
+        "name": "P_HR_D",
+        "type": "parameter+rule",
+        "value": 4.845085217332391,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__P_HR_S",
+        "name": "P_HR_S",
+        "type": "parameter+rule",
+        "value": 20.95583287962517,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__V_HR",
+        "name": "V_HR",
+        "type": "parameter+rule",
+        "value": 83.06485282843046,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__V_HR_KD",
+        "name": "V_HR_KD",
+        "type": "parameter",
+        "value": 100.49777820678004,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__V_HR_KS",
+        "name": "V_HR_KS",
+        "type": "parameter",
+        "value": 37.97135301366939,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__Y_HRAR",
+        "name": "Y_HRAR",
+        "type": "parameter",
+        "value": 57.0,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__Y_VLHR",
+        "name": "Y_VLHR",
+        "type": "parameter+rule",
+        "value": 109.30395422013999,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__Y_VLHR0",
+        "name": "Y_VLHR0",
+        "type": "parameter",
+        "value": 90.0,
+        "matched_keyword": "hr"
+      },
+      {
+        "id": "Right_ventricle__w_HR",
+        "name": "w_HR",
+        "type": "parameter",
+        "value": 0.0,
+        "matched_keyword": "hr"
+      }
+    ],
+    "co": [
+      {
+        "id": "Coordination_of_LV_and_RV_systolic_time_intervals__Systole",
+        "name": "Systole",
+        "type": "parameter+rule",
+        "value": 0.0,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Hormonal_system__glucose",
+        "name": "glucose",
+        "type": "parameter",
+        "value": 5.0,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Left_ventricle__CO",
+        "name": "CO",
+        "type": "parameter+rule",
+        "value": 4.95034878145848,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__AT1_ANGII_norm",
+        "name": "AT1_ANGII_norm",
+        "type": "parameter",
+        "value": 16.63,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__A_12",
+        "name": "A_12",
+        "type": "parameter",
+        "value": 0.19336,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__H",
+        "name": "H",
+        "type": "parameter+rule",
+        "value": 1.3113587289620692,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__Heart_Baro",
+        "name": "Heart_Baro",
+        "type": "parameter",
+        "value": 0.6,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__Heart_Base",
+        "name": "Heart_Base",
+        "type": "parameter",
+        "value": 0.1357,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__Heart_Oxygen",
+        "name": "Heart_Oxygen",
+        "type": "parameter",
+        "value": 1.75,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__Heart_Stress",
+        "name": "Heart_Stress",
+        "type": "parameter",
+        "value": 1.5,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__Heart_VO2",
+        "name": "Heart_VO2",
+        "type": "parameter",
+        "value": 1.0,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__nB",
+        "name": "nB",
+        "type": "parameter+rule",
+        "value": 0.6607307922436488,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__nD",
+        "name": "nD",
+        "type": "parameter+rule",
+        "value": 0.1506266240416054,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__nH",
+        "name": "nH",
+        "type": "parameter+rule",
+        "value": 0.33163443858814284,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__nS",
+        "name": "nS",
+        "type": "parameter+rule",
+        "value": 0.17799467835931998,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__nSum",
+        "name": "nSum",
+        "type": "parameter+rule",
+        "value": 1.4040757326581275,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__nV",
+        "name": "nV",
+        "type": "parameter+rule",
+        "value": 0.34134864770014883,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__psi_AT1_Baro",
+        "name": "psi_AT1_Baro",
+        "type": "parameter+rule",
+        "value": 0.9882285585243166,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__psi_AT1_Stress",
+        "name": "psi_AT1_Stress",
+        "type": "parameter+rule",
+        "value": 0.9954065158950833,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__sl_baro",
+        "name": "sl_baro",
+        "type": "parameter",
+        "value": 0.3457,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__sl_stress",
+        "name": "sl_stress",
+        "type": "parameter",
+        "value": 0.1349,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Neurohumoral_control__st",
+        "name": "st",
+        "type": "parameter",
+        "value": 0.25,
+        "matched_keyword": "co"
+      },
+      {
+        "id": "Sodium__glucose",
+        "name": "glucose",
+        "type": "parameter",
+        "value": 5.0,
+        "matched_keyword": "co"
+      }
+    ],
+    "volume": [],
+    "sodium": [
+      {
+        "id": "Coordination_of_LV_and_RV_systolic_time_intervals__Systole",
+        "name": "Systole",
+        "type": "parameter+rule",
+        "value": 0.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Glomerular_filtration__beta_rsna",
+        "name": "beta_rsna",
+        "type": "parameter+rule",
+        "value": 1.3268848042105077,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Hormonal_system__C_adh",
+        "name": "C_adh",
+        "type": "parameter",
+        "value": 3.2745976201969356,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Hormonal_system__C_anp",
+        "name": "C_anp",
+        "type": "parameter+rule",
+        "value": 43.73384938644252,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Hormonal_system__C_anp_norm",
+        "name": "C_anp_norm",
+        "type": "parameter",
+        "value": 36.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Hormonal_system__glucose",
+        "name": "glucose",
+        "type": "parameter",
+        "value": 5.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Hormonal_system__osmolality",
+        "name": "osmolality",
+        "type": "parameter",
+        "value": 285.237380957378,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Hormonal_system__urea",
+        "name": "urea",
+        "type": "parameter",
+        "value": 5.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Nervous_system__N_rsna",
+        "name": "N_rsna",
+        "type": "parameter",
+        "value": 1.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Nervous_system__RSNA",
+        "name": "RSNA",
+        "type": "parameter",
+        "value": 1.217923202807005,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__A_18",
+        "name": "A_18",
+        "type": "parameter",
+        "value": 40.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__A_19",
+        "name": "A_19",
+        "type": "parameter",
+        "value": 0.02,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__F_ARVR",
+        "name": "F_ARVR",
+        "type": "parameter+rule",
+        "value": 58.437335343965835,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__G_AR",
+        "name": "G_AR",
+        "type": "parameter+rule",
+        "value": 0.1872807117138057,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__G_AR0",
+        "name": "G_AR0",
+        "type": "parameter",
+        "value": 0.125,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__P_AR",
+        "name": "P_AR",
+        "type": "parameter+rule",
+        "value": 13.272962295770535,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__V_AR",
+        "name": "V_AR",
+        "type": "parameter+rule",
+        "value": 157.62864580281968,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__Vis_norm",
+        "name": "Vis_norm",
+        "type": "parameter",
+        "value": 4.65,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__m",
+        "name": "m",
+        "type": "parameter",
+        "value": 70.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__w_AR",
+        "name": "w_AR",
+        "type": "parameter+rule",
+        "value": 86.75662607206543,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_arteries__w_AR_nom",
+        "name": "w_AR_nom",
+        "type": "parameter",
+        "value": 139.2109752305482,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_microvessels__A_13",
+        "name": "A_13",
+        "type": "parameter",
+        "value": 0.65,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_microvessels__A_14",
+        "name": "A_14",
+        "type": "parameter",
+        "value": 0.08265,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_microvessels__Y_ARVR",
+        "name": "Y_ARVR",
+        "type": "parameter+rule",
+        "value": 15.28890664440821,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_microvessels__Y_ARVR0",
+        "name": "Y_ARVR0",
+        "type": "parameter",
+        "value": 15.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_microvessels__m",
+        "name": "m",
+        "type": "parameter",
+        "value": 70.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_veins__A_11",
+        "name": "A_11",
+        "type": "parameter",
+        "value": 0.0325,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_veins__G_VR",
+        "name": "G_VR",
+        "type": "parameter+rule",
+        "value": 0.06615463184238143,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_veins__G_VR0",
+        "name": "G_VR0",
+        "type": "parameter",
+        "value": 0.0108,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_veins__P_0",
+        "name": "P_0",
+        "type": "parameter",
+        "value": 2.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_veins__P_VR",
+        "name": "P_VR",
+        "type": "parameter+rule",
+        "value": 9.449914872181711,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_veins__V_VR",
+        "name": "V_VR",
+        "type": "parameter+rule",
+        "value": 418.44125018742596,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_veins__m",
+        "name": "m",
+        "type": "parameter",
+        "value": 70.0,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Pulmonary_veins__w_VR",
+        "name": "w_VR",
+        "type": "parameter",
+        "value": 305.82759541066423,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Renin__v_RSNA",
+        "name": "v_RSNA",
+        "type": "parameter",
+        "value": 1.150113455038551,
+        "matched_keyword": "na"
+      },
+      {
+        "id": "Sodium__C_anp_norm",
+        "name": "C_anp_norm",
+        "type": "parameter",
+        "value": 36.0,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__C_sod",
+        "name": "C_sod",
+        "type": "parameter+rule",
+        "value": 143.13837685880534,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__Fi_cd_sodreab",
+        "name": "Fi_cd_sodreab",
+        "type": "parameter",
+        "value": 0.8911279910935158,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__Fi_dt_sod",
+        "name": "Fi_dt_sod",
+        "type": "parameter+rule",
+        "value": 0.9476244523122496,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__Fi_dt_sodreab",
+        "name": "Fi_dt_sodreab",
+        "type": "parameter",
+        "value": 0.9835765041870822,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__Fi_filsod",
+        "name": "Fi_filsod",
+        "type": "parameter+rule",
+        "value": 15.78081370777721,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__Fi_md_sod",
+        "name": "Fi_md_sod",
+        "type": "parameter+rule",
+        "value": 1.9312009564993318,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__Fi_pt_sodreab",
+        "name": "Fi_pt_sodreab",
+        "type": "parameter",
+        "value": 13.849612751277878,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__Fi_sodin",
+        "name": "Fi_sodin",
+        "type": "parameter",
+        "value": 0.0565,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__Fi_u_sod",
+        "name": "Fi_u_sod",
+        "type": "parameter+rule",
+        "value": 0.05649646121873375,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__M_sod",
+        "name": "M_sod",
+        "type": "parameter+rule",
+        "value": 2831.3985125674694,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__eta_cd_sodreab",
+        "name": "eta_cd_sodreab",
+        "type": "parameter",
+        "value": 0.940380958848329,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__eta_dt_sodreab",
+        "name": "eta_dt_sodreab",
+        "type": "parameter",
+        "value": 0.5093082109745851,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__eta_pt_sodreab",
+        "name": "eta_pt_sodreab",
+        "type": "parameter",
+        "value": 0.8776234868327744,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__gamma_at",
+        "name": "gamma_at",
+        "type": "parameter",
+        "value": 0.9973101637010233,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__gamma_filsod",
+        "name": "gamma_filsod",
+        "type": "parameter",
+        "value": 1.0876304652789641,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__gamma_rsna",
+        "name": "gamma_rsna",
+        "type": "parameter",
+        "value": 1.0113620220301254,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__glucose",
+        "name": "glucose",
+        "type": "parameter",
+        "value": 5.0,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__lambda_anp",
+        "name": "lambda_anp",
+        "type": "parameter",
+        "value": 0.9984170850376596,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__lambda_dt",
+        "name": "lambda_dt",
+        "type": "parameter",
+        "value": 1.046524291012395,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__n_eps_dt",
+        "name": "n_eps_dt",
+        "type": "parameter",
+        "value": 0.5,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__n_eta_cd",
+        "name": "n_eta_cd",
+        "type": "parameter",
+        "value": 0.9,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__n_eta_pt",
+        "name": "n_eta_pt",
+        "type": "parameter",
+        "value": 0.8,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "Sodium__psi_al",
+        "name": "psi_al",
+        "type": "parameter",
+        "value": 1.0186164219491702,
+        "matched_keyword": "sodium"
+      },
+      {
+        "id": "timeScale_Sodium",
+        "name": "timeScale_Sodium",
+        "type": "parameter",
+        "value": 60.0,
+        "matched_keyword": "sodium"
+      }
+    ],
+    "raas": [
+      {
+        "id": "Aldosterone__C_K",
+        "name": "C_K",
+        "type": "parameter",
+        "value": 4.5,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Aldosterone__C_al",
+        "name": "C_al",
+        "type": "parameter",
+        "value": 108.20909422518257,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Aldosterone__C_al_norm",
+        "name": "C_al_norm",
+        "type": "parameter",
+        "value": 85.0,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Aldosterone__N_al",
+        "name": "N_al",
+        "type": "parameter",
+        "value": 1.273048167355089,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Aldosterone__N_als",
+        "name": "N_als",
+        "type": "parameter",
+        "value": 1.2730482189565915,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Aldosterone__T_al",
+        "name": "T_al",
+        "type": "parameter",
+        "value": 30.0,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Aldosterone__ksi_at",
+        "name": "ksi_at",
+        "type": "parameter",
+        "value": 1.2730482189565915,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Aldosterone__ksi_k_sod",
+        "name": "ksi_k_sod",
+        "type": "parameter",
+        "value": 1.0,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Aldosterone__ksi_map",
+        "name": "ksi_map",
+        "type": "parameter",
+        "value": 1.0,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "Angiotensin__ANG17",
+        "name": "ANG17",
+        "type": "parameter+rule",
+        "value": 14.123265173905127,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__ANGI",
+        "name": "ANGI",
+        "type": "parameter+rule",
+        "value": 7.505229887340935,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__ANGII",
+        "name": "ANGII",
+        "type": "parameter+rule",
+        "value": 4.718022805484282,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__ANGIV",
+        "name": "ANGIV",
+        "type": "parameter+rule",
+        "value": 1.3329722759385432,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__AT1_ANGII",
+        "name": "AT1_ANGII",
+        "type": "parameter+rule",
+        "value": 16.063731351632587,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__AT2_ANGII",
+        "name": "AT2_ANGII",
+        "type": "parameter+rule",
+        "value": 5.309201144760308,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__PRA",
+        "name": "PRA",
+        "type": "parameter+rule",
+        "value": 27.85132257757305,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__X_PRC_PRA",
+        "name": "X_PRC_PRA",
+        "type": "parameter",
+        "value": 1.016666,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__c_ACE",
+        "name": "c_ACE",
+        "type": "parameter",
+        "value": 0.9016666,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__c_ACE2",
+        "name": "c_ACE2",
+        "type": "parameter",
+        "value": 0.04,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__c_ANGII_ANGIV",
+        "name": "c_ANGII_ANGIV",
+        "type": "parameter",
+        "value": 0.3916666,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__c_AT1",
+        "name": "c_AT1",
+        "type": "parameter",
+        "value": 0.1966666,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__c_AT2",
+        "name": "c_AT2",
+        "type": "parameter",
+        "value": 0.065,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__c_chym",
+        "name": "c_chym",
+        "type": "parameter",
+        "value": 0.01833333,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__c_nep",
+        "name": "c_nep",
+        "type": "parameter",
+        "value": 0.01833333,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__h_ANG17",
+        "name": "h_ANG17",
+        "type": "parameter",
+        "value": 30.0,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__h_ANGI",
+        "name": "h_ANGI",
+        "type": "parameter",
+        "value": 0.25,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__h_ANGII",
+        "name": "h_ANGII",
+        "type": "parameter",
+        "value": 0.9,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__h_ANGIV",
+        "name": "h_ANGIV",
+        "type": "parameter",
+        "value": 0.5,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__h_AT1",
+        "name": "h_AT1",
+        "type": "parameter",
+        "value": 12.0,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Angiotensin__h_AT2",
+        "name": "h_AT2",
+        "type": "parameter",
+        "value": 12.0,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "Renin__AT1_ANGII_norm",
+        "name": "AT1_ANGII_norm",
+        "type": "parameter",
+        "value": 16.63,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__Fi_md_sod_0",
+        "name": "Fi_md_sod_0",
+        "type": "parameter",
+        "value": 3.32,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__PRC",
+        "name": "PRC",
+        "type": "parameter+rule",
+        "value": 27.394761482702332,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__PRC_nom",
+        "name": "PRC_nom",
+        "type": "parameter",
+        "value": 20.0,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__R_sec",
+        "name": "R_sec",
+        "type": "parameter",
+        "value": 1.5823834984873006,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__h_renin",
+        "name": "h_renin",
+        "type": "parameter",
+        "value": 12.0,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__slope_AT1_PRC",
+        "name": "slope_AT1_PRC",
+        "type": "parameter",
+        "value": 1.2,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__tau_MD_renin",
+        "name": "tau_MD_renin",
+        "type": "parameter",
+        "value": 0.0959,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__v_AT1_ANGII",
+        "name": "v_AT1_ANGII",
+        "type": "parameter",
+        "value": 1.0424493914664896,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__v_MD_sod",
+        "name": "v_MD_sod",
+        "type": "parameter",
+        "value": 1.1424622803973434,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "Renin__v_RSNA",
+        "name": "v_RSNA",
+        "type": "parameter",
+        "value": 1.150113455038551,
+        "matched_keyword": "renin"
+      },
+      {
+        "id": "timeScale_Aldosterone",
+        "name": "timeScale_Aldosterone",
+        "type": "parameter",
+        "value": 60.0,
+        "matched_keyword": "aldosterone"
+      },
+      {
+        "id": "timeScale_Angiotensin",
+        "name": "timeScale_Angiotensin",
+        "type": "parameter",
+        "value": 60.0,
+        "matched_keyword": "angiotensin"
+      },
+      {
+        "id": "timeScale_Renin",
+        "name": "timeScale_Renin",
+        "type": "parameter",
+        "value": 60.0,
+        "matched_keyword": "renin"
+      }
+    ],
+    "kidney": [
+      {
+        "id": "Diuresis__Fi_t_wreab",
+        "name": "Fi_t_wreab",
+        "type": "parameter",
+        "value": 0.10876810198579046,
+        "matched_keyword": "diuresis"
+      },
+      {
+        "id": "Diuresis__Fi_u",
+        "name": "Fi_u",
+        "type": "parameter+rule",
+        "value": 0.0014805542732066052,
+        "matched_keyword": "diuresis"
+      },
+      {
+        "id": "Diuresis__mu_adh",
+        "name": "mu_adh",
+        "type": "parameter",
+        "value": 0.8902630330598462,
+        "matched_keyword": "diuresis"
+      },
+      {
+        "id": "Glomerular_filtration__GFR",
+        "name": "GFR",
+        "type": "parameter+rule",
+        "value": 0.11024865625899706,
+        "matched_keyword": "gfr"
+      }
+    ]
+  },
+  "time_units": "second (declared in model.timeUnits)"
+}

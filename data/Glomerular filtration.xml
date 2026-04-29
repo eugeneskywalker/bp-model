@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Glomerular_filtration" name="Glomerular filtration">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Glomerular filtration module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">Calculates glomerular filtration rate based on mean arterial pressure, macula densa flow, renal sympathetic nerve activity and AT1-bound angiotensin-II.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+            </span>
+          </li>
+        </ol>
+        <p>
+          <span style="font-family: Arial;"> </span>
+        </p>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfUnitDefinitions>
+      <unitDefinition id="L_per_min_per_mmHg" name="L/min/mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="dyn_s_per_cm_to_fifth_power" name="dyn∙s/cm^5">
+        <listOfUnits>
+          <unit exponent="1" kind="gram" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-4" kind="metre" multiplier="1.0" scale="-2"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg_min_per_mL" name="mmHg∙min/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="1" kind="second" multiplier="60.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="g_per_L" name="g/L">
+        <listOfUnits>
+          <unit exponent="1" kind="gram" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="L_per_min" name="L/min">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg_min_per_L" name="mmHg∙min/L">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="1" kind="second" multiplier="60.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg" name="mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mEq_per_min" name="mEq/min">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="percent" name="percent">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="100.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="cP" name="cP">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="1.0" scale="0"/>
+          <unit exponent="1" kind="second" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="fmol_per_mL" name="fmol/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-15"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="micrometer" name="micrometer">
+        <listOfUnits>
+          <unit exponent="1" kind="metre" multiplier="1.0" scale="-6"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="false" id="AT1_ANGII" name="AT1_ANGII" units="fmol_per_mL" value="16.063731351632587">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Concentration of AT1- bound angiotensin II</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="AT1_ANGII_norm" name="AT1_ANGII_norm" units="fmol_per_mL" value="16.63">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">The normal level of AT1-bound angiotensin II</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_AT1_aa" name="A_AT1_aa" units="dimensionless" value="1.3754">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on afferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_AT1_ea" name="A_AT1_ea" units="dimensionless" value="1.6601">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on efferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_AT1_preglom" name="A_AT1_preglom" units="dimensionless" value="0.4464">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on resistance of interlobar, arcuate, and interlobular arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="B_AT1_aa" name="B_AT1_aa" units="dimensionless" value="0.0549">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on afferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="B_AT1_ea" name="B_AT1_ea" units="dimensionless" value="0.0383">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on efferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="B_AT1_preglom" name="B_AT1_preglom" units="dimensionless" value="0.0661">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on resistance of interlobar, arcuate, and interlobular arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="C_AT1_aa" name="C_AT1_aa" units="dimensionless" value="0.1437">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on afferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="C_AT1_ea" name="C_AT1_ea" units="dimensionless" value="0.2441">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on efferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="C_AT1_preglom" name="C_AT1_preglom" units="dimensionless" value="0.2133">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on resistance of interlobar, arcuate, and interlobular arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="C_M" name="C_M" units="g_per_L" value="7.606448366067752">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma protein mean concentration within the glomerular capillaries</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="FF" name="FF" units="dimensionless" value="0.15510166353336663">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Filtration fraction</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_md_sod" name="Fi_md_sod" units="mEq_per_min" value="1.9312009564993318">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Macula densa sodium flow</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="GFR" name="GFR" units="L_per_min" value="0.11024865625899706">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Glomerular filtration rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Hct" name="Hct" units="percent" value="40.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Hematocrit</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="K_FG" name="K_FG" units="L_per_min_per_mmHg" value="0.005218944096029478">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Filtration coefficient</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="K_FG_0" name="K_FG_0" units="L_per_min_per_mmHg" value="0.005202">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Normal filtration coefficient</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="L_aa" name="L_aa" units="micrometer" value="112.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Afferent arteriole length</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="L_ea" name="L_ea" units="micrometer" value="138.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Efferent arteriole length</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="MAP" name="MAP" units="mmHg" value="90.02748164314643">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Mean arterial pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="N_nephrons" name="N_nephrons" units="item" value="2750000.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Number of nephrons in the kidneys</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="P_B" name="P_B" units="mmHg" value="10.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Hydrostatic pressure in the Bowman’s space</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_gh" name="P_gh" units="mmHg" value="59.15694717882429">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Glomerular hydrostatic pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="P_gh_norm" name="P_gh_norm" units="mmHg" value="60.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Normal glomerular hydrostatic pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_go" name="P_go" units="mmHg" value="28.032241830308838">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Glomerular capillary oncotic pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="P_v" name="P_v" units="mmHg" value="6.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Renal venous pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Psi_AT1_aa" name="Psi_AT1_aa" units="dimensionless" value="2.248353233473952">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of AT1-bound angiotensin II on afferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Psi_AT1_ea" name="Psi_AT1_ea" units="dimensionless" value="2.260145188512425">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of AT1-bound angiotensin II on efferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Psi_AT1_preglom" name="Psi_AT1_preglom" units="dimensionless" value="1.4949342828303642">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of AT1-bound angiotensin II on resistance of interlobar, arcuate, and interlobular arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="RBF" name="RBF" units="L_per_min" value="1.1846923897894401">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Renal blood flow</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="RPF" name="RPF" units="L_per_min" value="0.7108154338736641">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Renal plasma flow</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="RSNA" name="RSNA" units="dimensionless" value="1.217923202807005">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Renal sympathetic nerve activity</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="RVR" name="RVR" units="mmHg_min_per_L" value="70.92764593971772">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Renal vascular resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_a" name="R_a" units="mmHg_min_per_mL" value="26.05781505621548">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Resistance of afferent vessels (arteries and arterioles)</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_a_dyne" name="R_a_dyne" units="dyn_s_per_cm_to_fifth_power" value="2076.28670367925">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Resistance of afferent vessels (arteries and arterioles)</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_aa" name="R_aa" units="mmHg_min_per_L" value="1.7745542802683752E7">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Single-afferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_aa_0" name="R_aa_0" units="mmHg_min_per_L" value="9317274.177541658">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Nominal single-afferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_e" name="R_e" units="mmHg_min_per_mL" value="32.9347738068222">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Resistance of all efferent arterioles</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_e_dyne" name="R_e_dyne" units="dyn_s_per_cm_to_fifth_power" value="2624.2427769275932">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Resistance of all efferent arterioles</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_ea" name="R_ea" units="mmHg_min_per_L" value="9.057062796876104E7">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Single-efferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_ea_0" name="R_ea_0" units="mmHg_min_per_L" value="4.0072924708156705E7">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Nominal single-efferent arteriole resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="R_preglom" name="R_preglom" units="mmHg_min_per_L" value="19.604890400694117">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Resistance of interlobar, arcuate, and interlobular arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="R_preglom_0" name="R_preglom_0" units="mmHg_min_per_L" value="10.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Nominal resistance of interlobar, arcuate and interlobular arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="R_v" name="R_v" units="mmHg_min_per_L" value="15.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Renal venous resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="TP" name="TP" units="g_per_L" value="70.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total protein</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Vis" name="Vis" units="cP" value="4.651024877801878">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood viscosity</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="beta_rsna" name="beta_rsna" units="dimensionless" value="1.3268848042105077">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of renal sympathetic nerve activity on afferent arteriole resistance and resistance of interlobar, arcuate, and interlobular arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="d_aa" name="d_aa" units="micrometer" value="23.1">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Afferent arteriole diameter</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="d_ea" name="d_ea" units="micrometer" value="16.9">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Efferent arteriole diameter</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="sigma_myo" name="sigma_myo" units="dimensionless" value="0.9883461998153575">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Myogenic autoregulation signal</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="sigma_tgf" name="sigma_tgf" units="dimensionless" value="0.6459420420001899">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Tubuloglomerular feedback signal</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="sl_KFG" name="sl_KFG" units="dimensionless" value="0.0924">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Slope of the linear function of AT1-bound angiotensin II effect on filtration coefficient</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="sl_Pgh" name="sl_Pgh" units="dimensionless" value="0.8294">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Slope of the linear function of glomerular hydrostatic pressure effect on myogenic autoregulation signal</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation" variable="R_a_dyne">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn>79.68</cn>
+            <ci>R_a</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_1" variable="R_preglom">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <ci>R_preglom_0</ci>
+                <ci>beta_rsna</ci>
+              </apply>
+              <ci>sigma_myo</ci>
+            </apply>
+            <ci>Psi_AT1_preglom</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_12" variable="P_go">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <cn>5</cn>
+              <apply>
+                <minus/>
+                <ci>C_M</ci>
+                <cn>2</cn>
+              </apply>
+            </apply>
+            <ci>P_go</ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule metaid="math_equation_14" variable="C_M">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <cn>0.1</cn>
+                <ci>TP</ci>
+              </apply>
+              <ci>FF</ci>
+            </apply>
+            <apply>
+              <ln/>
+              <apply>
+                <divide/>
+                <cn>1</cn>
+                <apply>
+                  <minus/>
+                  <cn>1</cn>
+                  <ci>FF</ci>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_15" variable="FF">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci>GFR</ci>
+            <ci>RPF</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_2" variable="Psi_AT1_ea">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <ci>A_AT1_ea</ci>
+              <apply>
+                <times/>
+                <ci>B_AT1_ea</ci>
+                <ci>AT1_ANGII</ci>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <ci>C_AT1_ea</ci>
+              <ci>AT1_ANGII</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_22" variable="RPF">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>RBF</ci>
+            <apply>
+              <minus/>
+              <cn>1</cn>
+              <apply>
+                <divide/>
+                <ci>Hct</ci>
+                <cn>100</cn>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_23" variable="K_FG">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>K_FG_0</ci>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <times/>
+                  <ci>sl_KFG</ci>
+                  <apply>
+                    <divide/>
+                    <ci>AT1_ANGII_norm</ci>
+                    <ci>AT1_ANGII</ci>
+                  </apply>
+                </apply>
+                <cn>1</cn>
+              </apply>
+              <ci>sl_KFG</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_28" variable="sigma_tgf">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <cn>0.3408</cn>
+              <apply>
+                <divide/>
+                <cn>3.449</cn>
+                <apply>
+                  <plus/>
+                  <cn>3.88</cn>
+                  <apply>
+                    <exp/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <minus/>
+                        <ci>Fi_md_sod</ci>
+                        <cn>3.859</cn>
+                      </apply>
+                      <apply>
+                        <minus/>
+                        <cn>0.9617</cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <ci>sigma_tgf</ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule metaid="math_equation_3" variable="Psi_AT1_aa">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <ci>A_AT1_aa</ci>
+              <apply>
+                <times/>
+                <ci>B_AT1_aa</ci>
+                <ci>AT1_ANGII</ci>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <ci>C_AT1_aa</ci>
+              <ci>AT1_ANGII</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_35" variable="R_e_dyne">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn>79.68</cn>
+            <ci>R_e</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_4" variable="Psi_AT1_preglom">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <ci>A_AT1_preglom</ci>
+              <apply>
+                <times/>
+                <ci>B_AT1_preglom</ci>
+                <ci>AT1_ANGII</ci>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <ci>C_AT1_preglom</ci>
+              <ci>AT1_ANGII</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_40" variable="R_a">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <ci>R_aa</ci>
+              <ci>N_nephrons</ci>
+            </apply>
+            <ci>R_preglom</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_42" variable="R_e">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci>R_ea</ci>
+            <ci>N_nephrons</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_43" variable="R_ea_0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <cn>1.25E8</cn>
+                  <cn>128</cn>
+                </apply>
+                <ci>Vis</ci>
+              </apply>
+              <ci>L_ea</ci>
+            </apply>
+            <apply>
+              <times/>
+              <pi/>
+              <apply>
+                <power/>
+                <ci>d_ea</ci>
+                <cn>4</cn>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_44" variable="RVR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <plus/>
+              <ci>R_a</ci>
+              <apply>
+                <times/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <minus/>
+                    <ci>RBF</ci>
+                    <ci>GFR</ci>
+                  </apply>
+                  <ci>RBF</ci>
+                </apply>
+                <ci>R_e</ci>
+              </apply>
+            </apply>
+            <ci>R_v</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_46" variable="beta_rsna">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn>1.5</cn>
+              <apply>
+                <minus/>
+                <ci>RSNA</ci>
+                <cn>1</cn>
+              </apply>
+            </apply>
+            <cn>1</cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_5" variable="Vis">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn>1.23</cn>
+            <apply>
+              <power/>
+              <apply>
+                <minus/>
+                <cn>1</cn>
+                <apply>
+                  <divide/>
+                  <ci>Hct</ci>
+                  <cn>99</cn>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <cn>1.7</cn>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn>9.86</cn>
+                  <apply>
+                    <exp/>
+                    <apply>
+                      <times/>
+                      <apply>
+                        <minus/>
+                        <cn>0.0607</cn>
+                      </apply>
+                      <ci>Hct</ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_50" variable="R_ea">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>R_ea_0</ci>
+            <ci>Psi_AT1_ea</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_51" variable="sigma_myo">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <times/>
+                  <ci>sl_Pgh</ci>
+                  <apply>
+                    <divide/>
+                    <ci>P_gh</ci>
+                    <ci>P_gh_norm</ci>
+                  </apply>
+                </apply>
+                <cn>1</cn>
+              </apply>
+              <ci>sl_Pgh</ci>
+            </apply>
+            <ci>sigma_myo</ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule metaid="math_equation_56" variable="RBF">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <ci>MAP</ci>
+                <ci>P_v</ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>K_FG</ci>
+                  <ci>R_e</ci>
+                </apply>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <ci>MAP</ci>
+                    <ci>P_B</ci>
+                  </apply>
+                  <ci>P_go</ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <plus/>
+                  <ci>R_a</ci>
+                  <ci>R_e</ci>
+                </apply>
+                <ci>R_v</ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>K_FG</ci>
+                  <ci>R_e</ci>
+                </apply>
+                <ci>R_a</ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_58" variable="R_aa_0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <cn>1.25E8</cn>
+                  <cn>128</cn>
+                </apply>
+                <ci>Vis</ci>
+              </apply>
+              <ci>L_aa</ci>
+            </apply>
+            <apply>
+              <times/>
+              <pi/>
+              <apply>
+                <power/>
+                <ci>d_aa</ci>
+                <cn>4</cn>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_69" variable="GFR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>K_FG</ci>
+            <apply>
+              <minus/>
+              <apply>
+                <minus/>
+                <ci>P_gh</ci>
+                <ci>P_B</ci>
+              </apply>
+              <ci>P_go</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_71" variable="P_gh">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>MAP</ci>
+            <apply>
+              <times/>
+              <ci>RBF</ci>
+              <ci>R_a</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_72" variable="R_aa">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>R_aa_0</ci>
+                  <ci>beta_rsna</ci>
+                </apply>
+                <ci>sigma_tgf</ci>
+              </apply>
+              <ci>sigma_myo</ci>
+            </apply>
+            <ci>Psi_AT1_aa</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="AT1_ANGII_port" comp:idRef="AT1_ANGII"/>
+      <comp:port comp:id="Fi_md_sod_port" comp:idRef="Fi_md_sod"/>
+      <comp:port comp:id="GFR_port" comp:idRef="GFR"/>
+      <comp:port comp:id="Hct_port" comp:idRef="Hct"/>
+      <comp:port comp:id="MAP_port" comp:idRef="MAP"/>
+      <comp:port comp:id="RSNA_port" comp:idRef="RSNA"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

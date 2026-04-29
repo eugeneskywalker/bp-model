@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Systemic_arteries" name="Systemic arteries" timeUnits="second">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Systemic arteries module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">Describes systemic arteries reservoir characterized by the pressure <i>P<sub>AL</sub>
+              </i>, volume <i>V<sub>AL</sub>
+              </i>, unstressed volume <i>w<sub>AL</sub>
+              </i>, elastance <i>G<sub>AL</sub>
+              </i>, and blood flow through the systemic microvessels <i>F<sub>ALVL</sub>
+              </i>.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+            </span>
+          </li>
+        </ol>
+        <p>
+          <span style="font-family: Arial;"> </span>
+        </p>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfFunctionDefinitions>
+      <functionDefinition id="mass_elasticity">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>e</ci>
+            </bvar>
+            <bvar>
+              <ci>m</ci>
+            </bvar>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <cn>29.97</cn>
+                <apply>
+                  <power/>
+                  <ci>m</ci>
+                  <cn>0.75</cn>
+                </apply>
+              </apply>
+              <ci>e</ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="mass_volume">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>v</ci>
+            </bvar>
+            <bvar>
+              <ci>m</ci>
+            </bvar>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <ci>m</ci>
+                <cn>70</cn>
+              </apply>
+              <ci>v</ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+    </listOfFunctionDefinitions>
+    <listOfUnitDefinitions>
+      <unitDefinition id="mL_s" name="mL∙s">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg_per_mL" name="mmHg/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg_s_per_mL" name="mmHg∙s/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_s" name="1/s">
+        <listOfUnits>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg" name="mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s_per_mmHg" name="mL/s/mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="percent" name="percent">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="100.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="cP" name="cP">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="1.0" scale="0"/>
+          <unit exponent="1" kind="second" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="fmol_per_mL" name="fmol/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-15"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s" name="mL/s">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL" name="mL">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="false" id="AT1_ANGII" name="AT1_ANGII" units="fmol_per_mL" value="16.063731351632587">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Concentration of AT1- bound angiotensin II</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_8" name="A_8" units="mL_s" value="45.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Sympathetic sensitivity of the systemic arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_9" name="A_9" units="mmHg_s_per_mL" value="0.07">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic arterial tone</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_AT1_ALVL" name="A_AT1_ALVL" units="dimensionless" value="1.7323">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on blood flow through systemic microvessels</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="B_AT1_ALVL" name="B_AT1_ALVL" units="dimensionless" value="0.0032">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on blood flow through systemic microvessels</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="C_AT1_ALVL" name="C_AT1_ALVL" units="dimensionless" value="0.217">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Constant for AT1-bound angiotensin II effect on blood flow through systemic microvessels</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_ALVL" name="F_ALVL" units="mL_per_s" value="76.31977722212403">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood flow through systemic microvessels</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_HLAL" name="F_HLAL" units="mL_per_s" value="-0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood flow through the aortic valve</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="G_AL" name="G_AL" units="mmHg_per_mL" value="0.9186438662598172">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic arterial elastance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="G_AL0" name="G_AL0" units="mmHg_per_mL" value="0.65">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Basic systemic arterial elastance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="H" name="H" units="per_s" value="1.3113587289620692">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Neurohumoral factor</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Hct" name="Hct" units="percent" value="40.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Hematocrit</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_AL" name="P_AL" units="mmHg" value="89.816616158479">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic arterial pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_VL" name="P_VL" units="mmHg" value="5.303920650984775">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic venous pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_AL" name="V_AL" units="mL" value="612.5805829950823">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic arterial blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Vis" name="Vis" units="cP" value="4.651024877801878">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood viscosity</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="Vis_norm" name="Vis_norm" units="cP" value="4.65">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Mean normal blood viscosity</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Y_ALVL" name="Y_ALVL" units="mL_per_s_per_mmHg" value="1.598939460322561">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Conductivity of systemic microvessels (venules, capillaries and arterioles)</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="m" name="m" units="kilogram" value="70.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Body weight</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="psi_AT1_ALVL" name="psi_AT1_ALVL" units="dimensionless" value="1.7701952482754193">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of AT1-bound angiotensin II on blood flow through the systemic microvessels</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="w_AL" name="w_AL" units="mL" value="514.8097063177471">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Unstressed volume of systemic arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="w_AL_nom" name="w_AL_nom" units="mL" value="573.8208491210402">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Nominal unstressed volume of systemic arteries</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation" variable="P_AL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>G_AL</ci>
+            <apply>
+              <minus/>
+              <ci>V_AL</ci>
+              <ci>w_AL</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_1" variable="psi_AT1_ALVL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <ci>A_AT1_ALVL</ci>
+              <apply>
+                <times/>
+                <ci>B_AT1_ALVL</ci>
+                <ci>AT1_ANGII</ci>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <ci>C_AT1_ALVL</ci>
+              <ci>AT1_ANGII</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_18" variable="G_AL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>mass_elasticity</ci>
+            <apply>
+              <plus/>
+              <ci>G_AL0</ci>
+              <apply>
+                <times/>
+                <ci>A_9</ci>
+                <ci>H</ci>
+              </apply>
+            </apply>
+            <ci>m</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_2" variable="F_ALVL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <ci>Y_ALVL</ci>
+                <apply>
+                  <divide/>
+                  <ci>Vis</ci>
+                  <ci>Vis_norm</ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <cn>1</cn>
+                <ci>psi_AT1_ALVL</ci>
+              </apply>
+            </apply>
+            <apply>
+              <minus/>
+              <ci>P_AL</ci>
+              <ci>P_VL</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_22" variable="w_AL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>w_AL_nom</ci>
+            <apply>
+              <times/>
+              <apply>
+                <ci>mass_volume</ci>
+                <ci>A_8</ci>
+                <ci>m</ci>
+              </apply>
+              <ci>H</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_56" variable="Vis">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn>1.23</cn>
+            <apply>
+              <power/>
+              <apply>
+                <minus/>
+                <cn>1</cn>
+                <apply>
+                  <divide/>
+                  <ci>Hct</ci>
+                  <cn>99</cn>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <cn>1.7</cn>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn>9.86</cn>
+                  <apply>
+                    <exp/>
+                    <apply>
+                      <times/>
+                      <apply>
+                        <minus/>
+                        <cn>0.0607</cn>
+                      </apply>
+                      <ci>Hct</ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_78" variable="V_AL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>F_HLAL</ci>
+            <ci>F_ALVL</ci>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="AT1_ANGII_port" comp:idRef="AT1_ANGII"/>
+      <comp:port comp:id="F_ALVL_port" comp:idRef="F_ALVL"/>
+      <comp:port comp:id="F_HLAL_port" comp:idRef="F_HLAL"/>
+      <comp:port comp:id="H_port" comp:idRef="H"/>
+      <comp:port comp:id="Hct_port" comp:idRef="Hct"/>
+      <comp:port comp:id="P_AL_port" comp:idRef="P_AL"/>
+      <comp:port comp:id="P_VL_port" comp:idRef="P_VL"/>
+      <comp:port comp:id="V_AL_port" comp:idRef="V_AL"/>
+      <comp:port comp:id="Vis_port" comp:idRef="Vis"/>
+      <comp:port comp:id="Y_ALVL_port" comp:idRef="Y_ALVL"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

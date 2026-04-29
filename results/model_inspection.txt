@@ -1,0 +1,684 @@
+Inspecting: C:\Projects\bp-model\data\CVS model flat.xml
+libSBML version: 52101
+
+======================================================================
+Parser errors / warnings
+======================================================================
+  No errors or warnings
+
+======================================================================
+Model info
+======================================================================
+  ID:                 CVS_model_flat
+  Name:               CVS model flat
+  SBML level/version: 3.2
+  Counts:
+    compartments         0
+    species              0
+    parameters           302
+    reactions            0
+    rate_rules           24
+    assignment_rules     85
+    algebraic_rules      0
+    events               10
+
+======================================================================
+Compartments
+======================================================================
+
+======================================================================
+Species (all 0)
+======================================================================
+  ID                                       name                           compartment                         init units          
+  ----------------------------------------------------------------------------------------------------------------------------------
+
+======================================================================
+Global parameters (all 302)
+======================================================================
+  ID                                       name                                              value units          
+  ------------------------------------------------------------------------------------------------------------------------
+  Aldosterone__C_K                         C_K                                                 4.5 mEq_per_L      
+  Aldosterone__C_al                        C_al                                            108.209 pg_per_mL      
+  Aldosterone__C_al_norm                   C_al_norm                                            85 pg_per_mL      
+  Aldosterone__N_al                        N_al                                            1.27305 dimensionless  
+  Aldosterone__N_als                       N_als                                           1.27305 dimensionless  
+  Aldosterone__T_al                        T_al                                                 30 min            
+  Aldosterone__ksi_at                      ksi_at                                          1.27305 dimensionless  
+  Aldosterone__ksi_k_sod                   ksi_k_sod                                             1 dimensionless  
+  Aldosterone__ksi_map                     ksi_map                                               1 dimensionless  
+  Angiotensin__ANG17                       ANG17                                           14.1233 fmol_per_mL    
+  Angiotensin__ANGI                        ANGI                                            7.50523 fmol_per_mL    
+  Angiotensin__ANGII                       ANGII                                           4.71802 fmol_per_mL    
+  Angiotensin__ANGIV                       ANGIV                                           1.33297 fmol_per_mL    
+  Angiotensin__AT1_ANGII                   AT1_ANGII                                       16.0637 fmol_per_mL    
+  Angiotensin__AT2_ANGII                   AT2_ANGII                                        5.3092 fmol_per_mL    
+  Angiotensin__PRA                         PRA                                             27.8513 fmol_per_mL_per_min
+  Angiotensin__X_PRC_PRA                   X_PRC_PRA                                       1.01667 fmol_per_min_per_pg
+  Angiotensin__c_ACE                       c_ACE                                          0.901667 per_min        
+  Angiotensin__c_ACE2                      c_ACE2                                             0.04 per_min        
+  Angiotensin__c_ANGII_ANGIV               c_ANGII_ANGIV                                  0.391667 per_min        
+  Angiotensin__c_AT1                       c_AT1                                          0.196667 per_min        
+  Angiotensin__c_AT2                       c_AT2                                             0.065 per_min        
+  Angiotensin__c_chym                      c_chym                                        0.0183333 per_min        
+  Angiotensin__c_nep                       c_nep                                         0.0183333 per_min        
+  Angiotensin__h_ANG17                     h_ANG17                                              30 min            
+  Angiotensin__h_ANGI                      h_ANGI                                             0.25 min            
+  Angiotensin__h_ANGII                     h_ANGII                                             0.9 min            
+  Angiotensin__h_ANGIV                     h_ANGIV                                             0.5 min            
+  Angiotensin__h_AT1                       h_AT1                                                12 min            
+  Angiotensin__h_AT2                       h_AT2                                                12 min            
+  Body_fluids__C_adh_norm                  C_adh_norm                                          4.7 pg_per_mL      
+  Body_fluids__Fi_win                      Fi_win                                       0.00148061 L_per_min      
+  Body_fluids__Fi_win_norm                 Fi_win_norm                                      0.0019 L_per_min      
+  Body_fluids__TBW                         TBW                                             37.7037 litre          
+  Body_fluids__V                           V                                               4853.97 mL             
+  Body_fluids__V_ecf                       V_ecf                                           16.6504 litre          
+  Coordination_of_LV_and_RV_systolic_time_ Systole                                               0 dimensionless  
+  Diuresis__Fi_t_wreab                     Fi_t_wreab                                     0.108768 L_per_min      
+  Diuresis__Fi_u                           Fi_u                                         0.00148055 L_per_min      
+  Diuresis__mu_adh                         mu_adh                                         0.890263 dimensionless  
+  Glomerular_filtration__AT1_ANGII_norm    AT1_ANGII_norm                                    16.63 fmol_per_mL    
+  Glomerular_filtration__A_AT1_aa          A_AT1_aa                                         1.3754 dimensionless  
+  Glomerular_filtration__A_AT1_ea          A_AT1_ea                                         1.6601 dimensionless  
+  Glomerular_filtration__A_AT1_preglom     A_AT1_preglom                                    0.4464 dimensionless  
+  Glomerular_filtration__B_AT1_aa          B_AT1_aa                                         0.0549 dimensionless  
+  Glomerular_filtration__B_AT1_ea          B_AT1_ea                                         0.0383 dimensionless  
+  Glomerular_filtration__B_AT1_preglom     B_AT1_preglom                                    0.0661 dimensionless  
+  Glomerular_filtration__C_AT1_aa          C_AT1_aa                                         0.1437 dimensionless  
+  Glomerular_filtration__C_AT1_ea          C_AT1_ea                                         0.2441 dimensionless  
+  Glomerular_filtration__C_AT1_preglom     C_AT1_preglom                                    0.2133 dimensionless  
+  Glomerular_filtration__C_M               C_M                                             7.60645 g_per_L        
+  Glomerular_filtration__FF                FF                                             0.155102 dimensionless  
+  Glomerular_filtration__GFR               GFR                                            0.110249 L_per_min      
+  Glomerular_filtration__K_FG              K_FG                                         0.00521894 L_per_min_per_mmHg
+  Glomerular_filtration__K_FG_0            K_FG_0                                         0.005202 L_per_min_per_mmHg
+  Glomerular_filtration__L_aa              L_aa                                                112 micrometer     
+  Glomerular_filtration__L_ea              L_ea                                                138 micrometer     
+  Glomerular_filtration__N_nephrons        N_nephrons                                   2.7500e+06 item           
+  Glomerular_filtration__P_B               P_B                                                  10 mmHg           
+  Glomerular_filtration__P_gh              P_gh                                            59.1569 mmHg           
+  Glomerular_filtration__P_gh_norm         P_gh_norm                                            60 mmHg           
+  Glomerular_filtration__P_go              P_go                                            28.0322 mmHg           
+  Glomerular_filtration__P_v               P_v                                                   6 mmHg           
+  Glomerular_filtration__Psi_AT1_aa        Psi_AT1_aa                                      2.24835 dimensionless  
+  Glomerular_filtration__Psi_AT1_ea        Psi_AT1_ea                                      2.26015 dimensionless  
+  Glomerular_filtration__Psi_AT1_preglom   Psi_AT1_preglom                                 1.49493 dimensionless  
+  Glomerular_filtration__RBF               RBF                                             1.18469 L_per_min      
+  Glomerular_filtration__RPF               RPF                                            0.710815 L_per_min      
+  Glomerular_filtration__RVR               RVR                                             70.9276 mmHg_min_per_L 
+  Glomerular_filtration__R_a               R_a                                             26.0578 mmHg_min_per_mL
+  Glomerular_filtration__R_a_dyne          R_a_dyne                                        2076.29 dyn_s_per_cm_to_fifth_power
+  Glomerular_filtration__R_aa              R_aa                                         1.7746e+07 mmHg_min_per_L 
+  Glomerular_filtration__R_aa_0            R_aa_0                                       9.3173e+06 mmHg_min_per_L 
+  Glomerular_filtration__R_e               R_e                                             32.9348 mmHg_min_per_mL
+  Glomerular_filtration__R_e_dyne          R_e_dyne                                        2624.24 dyn_s_per_cm_to_fifth_power
+  Glomerular_filtration__R_ea              R_ea                                         9.0571e+07 mmHg_min_per_L 
+  Glomerular_filtration__R_ea_0            R_ea_0                                       4.0073e+07 mmHg_min_per_L 
+  Glomerular_filtration__R_preglom         R_preglom                                       19.6049 mmHg_min_per_L 
+  Glomerular_filtration__R_preglom_0       R_preglom_0                                          10 mmHg_min_per_L 
+  Glomerular_filtration__R_v               R_v                                                  15 mmHg_min_per_L 
+  Glomerular_filtration__TP                TP                                                   70 g_per_L        
+  Glomerular_filtration__Vis               Vis                                             4.65102 cP             
+  Glomerular_filtration__beta_rsna         beta_rsna                                       1.32688 dimensionless  
+  Glomerular_filtration__d_aa              d_aa                                               23.1 micrometer     
+  Glomerular_filtration__d_ea              d_ea                                               16.9 micrometer     
+  Glomerular_filtration__sigma_myo         sigma_myo                                      0.988346 dimensionless  
+  Glomerular_filtration__sigma_tgf         sigma_tgf                                      0.645942 dimensionless  
+  Glomerular_filtration__sl_KFG            sl_KFG                                           0.0924 dimensionless  
+  Glomerular_filtration__sl_Pgh            sl_Pgh                                           0.8294 dimensionless  
+  Hormonal_system__C_adh                   C_adh                                            3.2746 pg_per_mL      
+  Hormonal_system__C_anp                   C_anp                                           43.7338 ng_per_L       
+  Hormonal_system__C_anp_norm              C_anp_norm                                           36 ng_per_L       
+  Hormonal_system__glucose                 glucose                                               5 mmol_per_L     
+  Hormonal_system__osmolality              osmolality                                      285.237 mOsm_per_kg    
+  Hormonal_system__urea                    urea                                                  5 mmol_per_L     
+  Left_ventricle__A_16                     A_16                                                3.3 mL_per_s_per_mmHg_to_second_power
+  Left_ventricle__A_5                      A_5                                                  22 s_per_mmHg     
+  Left_ventricle__CO                       CO                                              4.95035 L_per_min      
+  Left_ventricle__Cycle_Length             Cycle_Length                                   0.757843 second         
+  Left_ventricle__Cycle_Time               Cycle_Time                                     0.567336 second         
+  Left_ventricle__DTS_L                    DTS_L                                                 0 dimensionless  
+  Left_ventricle__EF                       EF                                              62.2167 percent        
+  Left_ventricle__FS_threshold             FS_threshold                                         20 mL             
+  Left_ventricle__F_HLAL                   F_HLAL                                                0 mL_per_s       
+  Left_ventricle__F_HLAL_p                 F_HLAL_p                                        405.543 mL_per_s       
+  Left_ventricle__F_VRHL                   F_VRHL                                          34.9546 mL_per_s       
+  Left_ventricle__F_VRHL_ap                F_VRHL_ap                                        286.82 mL_per_s       
+  Left_ventricle__F_VRHL_ep                F_VRHL_ep                                       673.209 mL_per_s       
+  Left_ventricle__G_HL                     G_HL                                             0.0824 mmHg_per_mL    
+  Left_ventricle__Heart_Rate               Heart_Rate                                      79.1721 beats_per_min  
+  Left_ventricle__K_HLAL                   K_HLAL                                                0 dimensionless  
+  Left_ventricle__K_L                      K_L                                            0.625045 dimensionless  
+  Left_ventricle__K_L0                     K_L0                                               0.55 dimensionless  
+  Left_ventricle__K_VRHL                   K_VRHL                                                0 dimensionless  
+  Left_ventricle__LA_PULSE                 LA_PULSE                                              0 mmHg           
+  Left_ventricle__MAP                      MAP                                             90.0275 mmHg           
+  Left_ventricle__P_D                      P_D                                             77.9518 mmHg           
+  Left_ventricle__P_HL                     P_HL                                            9.05994 mmHg           
+  Left_ventricle__P_HL_D                   P_HL_D                                          9.05994 mmHg           
+  Left_ventricle__P_HL_S                   P_HL_S                                          134.951 mmHg           
+  Left_ventricle__P_S                      P_S                                             114.179 mmHg           
+  Left_ventricle__SV                       SV                                              62.5264 mL             
+  Left_ventricle__SV_max                   SV_max                                              200 mL             
+  Left_ventricle__Systole_L                Systole_L                                             0 dimensionless  
+  Left_ventricle__Systole_L_Exp            Systole_L_Exp                                         0 dimensionless  
+  Left_ventricle__Systole_Length_L         Systole_Length_L                               0.264176 second         
+  Left_ventricle__Systole_Length_L_Exp     Systole_Length_L_Exp                             0.2642 second         
+  Left_ventricle__TPR                      TPR                                             18.1861 mmHg_min_per_L 
+  Left_ventricle__V_HL                     V_HL                                             88.784 mL             
+  Left_ventricle__V_HL_KD                  V_HL_KD                                         100.498 mL             
+  Left_ventricle__V_HL_KS                  V_HL_KS                                         37.9714 mL             
+  Left_ventricle__Y_HLAL                   Y_HLAL                                                7 mL_per_s_per_mmHg
+  Left_ventricle__Y_VRHL                   Y_VRHL                                          89.6326 mL_per_s_per_mmHg
+  Left_ventricle__Y_VRHL0                  Y_VRHL0                                              57 mL_per_s_per_mmHg
+  Left_ventricle__m                        m                                                    70 kilogram       
+  Left_ventricle__w_HL                     w_HL                                                  0 mL             
+  Nervous_system__N_rsna                   N_rsna                                                1 dimensionless  
+  Nervous_system__P_ra                     P_ra                                           0.862045 dimensionless  
+  Nervous_system__RSNA                     RSNA                                            1.21792 dimensionless  
+  Nervous_system__alpha_map                alpha_map                                       1.22638 dimensionless  
+  Nervous_system__alpha_rap                alpha_rap                                      0.993104 dimensionless  
+  Neurohumoral_control__AT1_ANGII_norm     AT1_ANGII_norm                                    16.63 fmol_per_mL    
+  Neurohumoral_control__A_12               A_12                                            0.19336 per_s          
+  Neurohumoral_control__H                  H                                               1.31136 per_s          
+  Neurohumoral_control__Heart_Baro         Heart_Baro                                          0.6 dimensionless  
+  Neurohumoral_control__Heart_Base         Heart_Base                                       0.1357 dimensionless  
+  Neurohumoral_control__Heart_Oxygen       Heart_Oxygen                                       1.75 dimensionless  
+  Neurohumoral_control__Heart_Stress       Heart_Stress                                        1.5 dimensionless  
+  Neurohumoral_control__Heart_VO2          Heart_VO2                                             1 dimensionless  
+  Neurohumoral_control__nB                 nB                                             0.660731 dimensionless  
+  Neurohumoral_control__nD                 nD                                             0.150627 dimensionless  
+  Neurohumoral_control__nH                 nH                                             0.331634 dimensionless  
+  Neurohumoral_control__nS                 nS                                             0.177995 dimensionless  
+  Neurohumoral_control__nSum               nSum                                            1.40408 dimensionless  
+  Neurohumoral_control__nV                 nV                                             0.341349 dimensionless  
+  Neurohumoral_control__psi_AT1_Baro       psi_AT1_Baro                                   0.988229 dimensionless  
+  Neurohumoral_control__psi_AT1_Stress     psi_AT1_Stress                                 0.995407 dimensionless  
+  Neurohumoral_control__sl_baro            sl_baro                                          0.3457 dimensionless  
+  Neurohumoral_control__sl_stress          sl_stress                                        0.1349 dimensionless  
+  Neurohumoral_control__st                 st                                                 0.25 dimensionless  
+  Pulmonary_arteries__A_18                 A_18                                                 40 mL_s           
+  Pulmonary_arteries__A_19                 A_19                                               0.02 mmHg_s_per_mL  
+  Pulmonary_arteries__F_ARVR               F_ARVR                                          58.4373 mL_per_s       
+  Pulmonary_arteries__G_AR                 G_AR                                           0.187281 mmHg_per_mL    
+  Pulmonary_arteries__G_AR0                G_AR0                                             0.125 mmHg_per_mL    
+  Pulmonary_arteries__P_AR                 P_AR                                             13.273 mmHg           
+  Pulmonary_arteries__V_AR                 V_AR                                            157.629 mL             
+  Pulmonary_arteries__Vis_norm             Vis_norm                                           4.65 cP             
+  Pulmonary_arteries__m                    m                                                    70 kilogram       
+  Pulmonary_arteries__w_AR                 w_AR                                            86.7566 mL             
+  Pulmonary_arteries__w_AR_nom             w_AR_nom                                        139.211 mL             
+  Pulmonary_microvessels__A_13             A_13                                               0.65 mL_per_mmHg    
+  Pulmonary_microvessels__A_14             A_14                                            0.08265 per_s_per_mmHg 
+  Pulmonary_microvessels__Y_ARVR           Y_ARVR                                          15.2889 mL_per_s_per_mmHg
+  Pulmonary_microvessels__Y_ARVR0          Y_ARVR0                                              15 mL_per_s_per_mmHg
+  Pulmonary_microvessels__m                m                                                    70 kilogram       
+  Pulmonary_veins__A_11                    A_11                                             0.0325 mL_per_mmHg    
+  Pulmonary_veins__G_VR                    G_VR                                          0.0661546 mmHg_per_mL    
+  Pulmonary_veins__G_VR0                   G_VR0                                            0.0108 mmHg_per_mL    
+  Pulmonary_veins__P_0                     P_0                                                   2 mmHg           
+  Pulmonary_veins__P_VR                    P_VR                                            9.44991 mmHg           
+  Pulmonary_veins__V_VR                    V_VR                                            418.441 mL             
+  Pulmonary_veins__m                       m                                                    70 kilogram       
+  Pulmonary_veins__w_VR                    w_VR                                            305.828 mL             
+  Renin__AT1_ANGII_norm                    AT1_ANGII_norm                                    16.63 fmol_per_mL    
+  Renin__Fi_md_sod_0                       Fi_md_sod_0                                        3.32 mEq_per_min    
+  Renin__PRC                               PRC                                             27.3948 pg_per_mL      
+  Renin__PRC_nom                           PRC_nom                                              20 pg_per_mL      
+  Renin__R_sec                             R_sec                                           1.58238 pg_per_mL_per_min
+  Renin__h_renin                           h_renin                                              12 min            
+  Renin__slope_AT1_PRC                     slope_AT1_PRC                                       1.2 dimensionless  
+  Renin__tau_MD_renin                      tau_MD_renin                                     0.0959 dimensionless  
+  Renin__v_AT1_ANGII                       v_AT1_ANGII                                     1.04245 dimensionless  
+  Renin__v_MD_sod                          v_MD_sod                                        1.14246 dimensionless  
+  Renin__v_RSNA                            v_RSNA                                          1.15011 dimensionless  
+  Right_ventricle__A_10                    A_10                                                0.8 mL_per_s_per_mmHg_to_second_power
+  Right_ventricle__A_15                    A_15                                                 22 per_s_per_mmHg 
+  Right_ventricle__A_6                     A_6                                                 3.3 mL_per_s_per_mmHg_to_second_power
+  Right_ventricle__A_7                     A_7                                                   4 per_mmHg       
+  Right_ventricle__Cycle_Time              Cycle_Time                                     0.567336 second         
+  Right_ventricle__DTS_R                   DTS_R                                                 0 dimensionless  
+  Right_ventricle__FS_threshold            FS_threshold                                         20 mL             
+  Right_ventricle__F_HRAR                  F_HRAR                                                0 mL_per_s       
+  Right_ventricle__F_HRAR_p                F_HRAR_p                                        514.084 mL_per_s       
+  Right_ventricle__F_VLHR                  F_VLHR                                          50.1525 mL_per_s       
+  Right_ventricle__F_VLHR_ap               F_VLHR_ap                                       358.626 mL_per_s       
+  Right_ventricle__F_VLHR_ep               F_VLHR_ep                                       494.366 mL_per_s       
+  Right_ventricle__G_HR                    G_HR                                             0.0471 mmHg_per_mL    
+  Right_ventricle__K_HRAR                  K_HRAR                                                0 dimensionless  
+  Right_ventricle__K_R                     K_R                                            0.625045 dimensionless  
+  Right_ventricle__K_R0                    K_R0                                               0.55 dimensionless  
+  Right_ventricle__K_VLHR                  K_VLHR                                                0 dimensionless  
+  Right_ventricle__P_AR_D                  P_AR_D                                          12.0825 mmHg           
+  Right_ventricle__P_AR_S                  P_AR_S                                          18.5647 mmHg           
+  Right_ventricle__P_HR                    P_HR                                            4.84509 mmHg           
+  Right_ventricle__P_HR_D                  P_HR_D                                          4.84509 mmHg           
+  Right_ventricle__P_HR_S                  P_HR_S                                          20.9558 mmHg           
+  Right_ventricle__RA_PULSE                RA_PULSE                                              0 mmHg           
+  Right_ventricle__RO_20                   RO_20                                               4.2 mL_per_s       
+  Right_ventricle__SV_max                  SV_max                                              200 mL             
+  Right_ventricle__Systole_Length_R        Systole_Length_R                               0.264175 second         
+  Right_ventricle__Systole_Length_R_Exp    Systole_Length_R_Exp                             0.2642 second         
+  Right_ventricle__Systole_R               Systole_R                                             0 dimensionless  
+  Right_ventricle__Systole_R_Exp           Systole_R_Exp                                         0 dimensionless  
+  Right_ventricle__V_HR                    V_HR                                            83.0649 mL             
+  Right_ventricle__V_HR_KD                 V_HR_KD                                         100.498 mL             
+  Right_ventricle__V_HR_KS                 V_HR_KS                                         37.9714 mL             
+  Right_ventricle__Y_HRAR                  Y_HRAR                                               57 mL_per_s_per_mmHg
+  Right_ventricle__Y_VLHR                  Y_VLHR                                          109.304 mL_per_s_per_mmHg
+  Right_ventricle__Y_VLHR0                 Y_VLHR0                                              90 mL_per_s_per_mmHg
+  Right_ventricle__m                       m                                                    70 kilogram       
+  Right_ventricle__w_HR                    w_HR                                                  0 mL             
+  Sodium__C_anp_norm                       C_anp_norm                                           36 ng_per_L       
+  Sodium__C_sod                            C_sod                                           143.138 mEq_per_L      
+  Sodium__Fi_cd_sodreab                    Fi_cd_sodreab                                  0.891128 mEq_per_min    
+  Sodium__Fi_dt_sod                        Fi_dt_sod                                      0.947624 mEq_per_min    
+  Sodium__Fi_dt_sodreab                    Fi_dt_sodreab                                  0.983577 mEq_per_min    
+  Sodium__Fi_filsod                        Fi_filsod                                       15.7808 mEq_per_min    
+  Sodium__Fi_md_sod                        Fi_md_sod                                        1.9312 mEq_per_min    
+  Sodium__Fi_pt_sodreab                    Fi_pt_sodreab                                   13.8496 mEq_per_min    
+  Sodium__Fi_sodin                         Fi_sodin                                         0.0565 mEq_per_min    
+  Sodium__Fi_u_sod                         Fi_u_sod                                      0.0564965 mEq_per_min    
+  Sodium__M_sod                            M_sod                                            2831.4 mEq            
+  Sodium__eta_cd_sodreab                   eta_cd_sodreab                                 0.940381 dimensionless  
+  Sodium__eta_dt_sodreab                   eta_dt_sodreab                                 0.509308 dimensionless  
+  Sodium__eta_pt_sodreab                   eta_pt_sodreab                                 0.877623 dimensionless  
+  Sodium__gamma_at                         gamma_at                                        0.99731 dimensionless  
+  Sodium__gamma_filsod                     gamma_filsod                                    1.08763 dimensionless  
+  Sodium__gamma_rsna                       gamma_rsna                                      1.01136 dimensionless  
+  Sodium__glucose                          glucose                                               5 mmol_per_L     
+  Sodium__lambda_anp                       lambda_anp                                     0.998417 dimensionless  
+  Sodium__lambda_dt                        lambda_dt                                       1.04652 dimensionless  
+  Sodium__n_eps_dt                         n_eps_dt                                            0.5 dimensionless  
+  Sodium__n_eta_cd                         n_eta_cd                                            0.9 dimensionless  
+  Sodium__n_eta_pt                         n_eta_pt                                            0.8 dimensionless  
+  Sodium__psi_al                           psi_al                                          1.01862 dimensionless  
+  Systemic_arteries__A_8                   A_8                                                  45 mL_s           
+  Systemic_arteries__A_9                   A_9                                                0.07 mmHg_s_per_mL  
+  Systemic_arteries__A_AT1_ALVL            A_AT1_ALVL                                       1.7323 dimensionless  
+  Systemic_arteries__B_AT1_ALVL            B_AT1_ALVL                                       0.0032 dimensionless  
+  Systemic_arteries__C_AT1_ALVL            C_AT1_ALVL                                        0.217 dimensionless  
+  Systemic_arteries__F_ALVL                F_ALVL                                          76.3198 mL_per_s       
+  Systemic_arteries__G_AL                  G_AL                                           0.918644 mmHg_per_mL    
+  Systemic_arteries__G_AL0                 G_AL0                                              0.65 mmHg_per_mL    
+  Systemic_arteries__Hct                   Hct                                                  40 percent        
+  Systemic_arteries__P_AL                  P_AL                                            89.8166 mmHg           
+  Systemic_arteries__V_AL                  V_AL                                            612.581 mL             
+  Systemic_arteries__Vis                   Vis                                             4.65102 cP             
+  Systemic_arteries__Vis_norm              Vis_norm                                           4.65 cP             
+  Systemic_arteries__m                     m                                                    70 kilogram       
+  Systemic_arteries__psi_AT1_ALVL          psi_AT1_ALVL                                     1.7702 dimensionless  
+  Systemic_arteries__w_AL                  w_AL                                             514.81 mL             
+  Systemic_arteries__w_AL_nom              w_AL_nom                                        573.821 mL             
+  Systemic_microvessels__A_3               A_3                                                 0.1 mL_per_mmHg    
+  Systemic_microvessels__A_4               A_4                                            0.031537 per_s_per_mmHg 
+  Systemic_microvessels__Y_ALVL            Y_ALVL                                          1.59894 mL_per_s_per_mmHg
+  Systemic_microvessels__Y_ALVL0           Y_ALVL0                                           1.363 mL_per_s_per_mmHg
+  Systemic_microvessels__m                 m                                                    70 kilogram       
+  Systemic_veins__A_11                     A_11                                             0.0325 mL_per_mmHg    
+  Systemic_veins__G_VL                     G_VL                                            0.06665 mmHg_per_mL    
+  Systemic_veins__G_VL0                    G_VL0                                            0.0112 mmHg_per_mL    
+  Systemic_veins__P_0                      P_0                                                   2 mmHg           
+  Systemic_veins__P_VL                     P_VL                                            5.30392 mmHg           
+  Systemic_veins__V_VL                     V_VL                                            3493.47 mL             
+  Systemic_veins__m                        m                                                    70 kilogram       
+  Systemic_veins__w_VL                     w_VL                                             3443.9 mL             
+  Tissue_metabolism__AO_2                  AO_2                                           0.187788 dimensionless  
+  Tissue_metabolism__A_1                   A_1                                          8.0000e-04 per_mL         
+  Tissue_metabolism__A_2                   A_2                                              0.3752 dimensionless  
+  Tissue_metabolism__C_H                   C_H                                                1.34 mL_per_g       
+  Tissue_metabolism__DO_2                  DO_2                                            10.8205 mL             
+  Tissue_metabolism__He                    He                                                  143 g_per_L        
+  Tissue_metabolism__RO_2                  RO_2                                                4.2 mL_per_s       
+  Tissue_metabolism__SpO_2                 SpO_2                                              0.98 dimensionless  
+  Tissue_metabolism__VO_2                  VO_2                                           0.136929 dimensionless  
+  Tissue_metabolism__gO_2                  gO_2                                            3.88155 mL_per_s       
+  timeScale_Aldosterone                    timeScale_Aldosterone                                60 second         
+  timeScale_Angiotensin                    timeScale_Angiotensin                                60 second         
+  timeScale_Body_fluids                    timeScale_Body_fluids                                60 second         
+  timeScale_Glomerular_filtration          timeScale_Glomerular_filtration                      60 second         
+  timeScale_Renin                          timeScale_Renin                                      60 second         
+  timeScale_Sodium                         timeScale_Sodium                                     60 second         
+
+======================================================================
+Rate rules (24)
+======================================================================
+  d(Angiotensin__ANG17)/dt = (Angiotensin__c_nep * Angiotensin__ANGI + Angiotensin__c_ACE2 * Angiotensin__ANGII - log(2) / Angiotensin__h_ANG17 * Angiotensin__ANG17) / timeScale_Angiotensin
+  d(Angiotensin__ANGII)/dt = ((Angiotensin__c_ACE + Angiotensin__c_chym) * Angiotensin__ANGI - (Angiotensin__c_ACE2 + Angiotensin__c_ANGII_ANGIV + Angiotensin__c_AT1 + Angiotensin__c_AT2) * Angiotensin__ANGII - log(2) / Angiotensin__h_ANGII * Angiotensin__ANGII) / timeScale_Angiotensin
+  d(Angiotensin__ANGIV)/dt = (Angiotensin__c_ANGII_ANGIV * Angiotensin__ANGII - log(2) / Angiotensin__h_ANGIV * Angiotensin__ANGIV) / timeScale_Angiotensin
+  d(Angiotensin__ANGI)/dt = (Angiotensin__PRA - (Angiotensin__c_ACE + Angiotensin__c_chym + Angiotensin__c_nep) * Angiotensin__ANGI - log(2) / Angiotensin__h_ANGI * Angiotensin__ANGI) / timeScale_Angiotensin
+  d(Angiotensin__AT1_ANGII)/dt = (Angiotensin__c_AT1 * Angiotensin__ANGII - log(2) / Angiotensin__h_AT1 * Angiotensin__AT1_ANGII) / timeScale_Angiotensin
+  d(Angiotensin__AT2_ANGII)/dt = (Angiotensin__c_AT2 * Angiotensin__ANGII - log(2) / Angiotensin__h_AT2 * Angiotensin__AT2_ANGII) / timeScale_Angiotensin
+  d(Renin__PRC)/dt = (Renin__R_sec - log(2) / Renin__h_renin * Renin__PRC) / timeScale_Renin
+  d(Glomerular_filtration__P_go)/dt = (5 * (Glomerular_filtration__C_M - 2) - Glomerular_filtration__P_go) / timeScale_Glomerular_filtration
+  d(Glomerular_filtration__sigma_tgf)/dt = (0.3408 + 3.449 / (3.88 + exp((Sodium__Fi_md_sod - 3.859) / -0.9617)) - Glomerular_filtration__sigma_tgf) / timeScale_Glomerular_filtration
+  d(Tissue_metabolism__VO_2)/dt = Tissue_metabolism__A_1 * (Tissue_metabolism__gO_2 - Tissue_metabolism__RO_2)
+  d(Tissue_metabolism__DO_2)/dt = sgn(Tissue_metabolism__DO_2, Tissue_metabolism__A_2 * (Tissue_metabolism__RO_2 - Tissue_metabolism__gO_2))
+  d(Neurohumoral_control__H)/dt = Neurohumoral_control__A_12 * (3.2 * min(r_plus(2, 18, Neurohumoral_control__nSum, 0), 1) - Neurohumoral_control__H)
+  d(Left_ventricle__P_HL_S)/dt = Left_ventricle__A_5 * Left_ventricle__DTS_L
+  d(Right_ventricle__P_HR_S)/dt = Right_ventricle__A_15 * Right_ventricle__DTS_R
+  d(Body_fluids__TBW)/dt = (Body_fluids__Fi_win - Diuresis__Fi_u) / timeScale_Body_fluids
+  d(Glomerular_filtration__sigma_myo)/dt = (Glomerular_filtration__sl_Pgh * (Glomerular_filtration__P_gh / Glomerular_filtration__P_gh_norm) + 1 - Glomerular_filtration__sl_Pgh - Glomerular_filtration__sigma_myo) / timeScale_Glomerular_filtration
+  d(Left_ventricle__Cycle_Time)/dt = 1
+  d(Pulmonary_arteries__V_AR)/dt = Right_ventricle__F_HRAR - Pulmonary_arteries__F_ARVR
+  d(Systemic_arteries__V_AL)/dt = Left_ventricle__F_HLAL - Systemic_arteries__F_ALVL
+  d(Pulmonary_veins__V_VR)/dt = Pulmonary_arteries__F_ARVR - Left_ventricle__F_VRHL
+  d(Sodium__M_sod)/dt = (Sodium__Fi_sodin - Sodium__Fi_u_sod) / timeScale_Sodium
+  d(Right_ventricle__Cycle_Time)/dt = 1
+  d(Left_ventricle__V_HL)/dt = Left_ventricle__F_VRHL - Left_ventricle__F_HLAL
+  d(Right_ventricle__V_HR)/dt = Right_ventricle__F_VLHR - Right_ventricle__F_HRAR
+
+======================================================================
+Assignment rules (85)
+======================================================================
+  Angiotensin__PRA := Renin__PRC * Angiotensin__X_PRC_PRA
+  Glomerular_filtration__R_a_dyne := 79.68 * Glomerular_filtration__R_a
+  Glomerular_filtration__R_preglom := Glomerular_filtration__R_preglom_0 * Glomerular_filtration__beta_rsna * Glomerular_filtration__sigma_myo * Glomerular_filtration__Psi_AT1_preglom
+  Left_ventricle__F_VRHL := valve_1(Pulmonary_veins__P_VR, Left_ventricle__P_HL, Left_ventricle__K_VRHL, Left_ventricle__Y_VRHL)
+  Systemic_arteries__P_AL := Systemic_arteries__G_AL * (Systemic_arteries__V_AL - Systemic_arteries__w_AL)
+  Pulmonary_arteries__F_ARVR := Pulmonary_microvessels__Y_ARVR / (Systemic_arteries__Vis / Pulmonary_arteries__Vis_norm) * (Pulmonary_arteries__P_AR - Pulmonary_veins__P_VR)
+  Left_ventricle__F_HLAL := valve_1(Left_ventricle__P_HL, Systemic_arteries__P_AL, Left_ventricle__K_HLAL, mass_conductivity_1(Left_ventricle__Y_HLAL, Left_ventricle__m))
+  Glomerular_filtration__C_M := 0.1 * Glomerular_filtration__TP / Glomerular_filtration__FF * log(1 / (1 - Glomerular_filtration__FF))
+  Glomerular_filtration__FF := Glomerular_filtration__GFR / Glomerular_filtration__RPF
+  Systemic_microvessels__Y_ALVL := mass_conductivity(Systemic_microvessels__Y_ALVL0 - Systemic_microvessels__A_3 * Neurohumoral_control__H + Systemic_microvessels__A_4 * Tissue_metabolism__DO_2, Systemic_microvessels__m)
+  Pulmonary_microvessels__Y_ARVR := mass_conductivity_3(Pulmonary_microvessels__Y_ARVR0 - Pulmonary_microvessels__A_13 * Neurohumoral_control__H + Pulmonary_microvessels__A_14 * Tissue_metabolism__DO_2, Pulmonary_microvessels__m)
+  Systemic_arteries__G_AL := mass_elasticity_5(Systemic_arteries__G_AL0 + Systemic_arteries__A_9 * Neurohumoral_control__H, Systemic_arteries__m)
+  Pulmonary_arteries__G_AR := mass_elasticity_1(Pulmonary_arteries__G_AR0 + Pulmonary_arteries__A_19 * Neurohumoral_control__H, Pulmonary_arteries__m)
+  Systemic_arteries__psi_AT1_ALVL := Systemic_arteries__A_AT1_ALVL + Systemic_arteries__B_AT1_ALVL * Angiotensin__AT1_ANGII - Systemic_arteries__C_AT1_ALVL / Angiotensin__AT1_ANGII
+  Glomerular_filtration__Psi_AT1_ea := Glomerular_filtration__A_AT1_ea + Glomerular_filtration__B_AT1_ea * Angiotensin__AT1_ANGII - Glomerular_filtration__C_AT1_ea / Angiotensin__AT1_ANGII
+  Pulmonary_veins__G_VR := mass_elasticity(Pulmonary_veins__G_VR0 + Pulmonary_veins__A_11 * Neurohumoral_control__H, Pulmonary_veins__m)
+  Systemic_veins__G_VL := mass_elasticity_4(Systemic_veins__G_VL0 + Systemic_veins__A_11 * Neurohumoral_control__H, Systemic_veins__m)
+  Glomerular_filtration__RPF := Glomerular_filtration__RBF * (1 - Systemic_arteries__Hct / 100)
+  Systemic_arteries__w_AL := Systemic_arteries__w_AL_nom - mass_volume_1(Systemic_arteries__A_8, Systemic_arteries__m) * Neurohumoral_control__H
+  Glomerular_filtration__K_FG := Glomerular_filtration__K_FG_0 * (Glomerular_filtration__sl_KFG * (Glomerular_filtration__AT1_ANGII_norm / Angiotensin__AT1_ANGII) + 1 - Glomerular_filtration__sl_KFG)
+  Pulmonary_arteries__w_AR := Pulmonary_arteries__w_AR_nom - mass_volume(Pulmonary_arteries__A_18, Pulmonary_arteries__m) * Neurohumoral_control__H
+  Left_ventricle__P_HL := (Coordination_of_LV_and_RV_systolic_time_intervals__Systole - Left_ventricle__Systole_L) * Systemic_arteries__P_AL + (1 - Coordination_of_LV_and_RV_systolic_time_intervals__Systole) * Left_ventricle__P_HL_D + Left_ventricle__P_HL_S * Left_ventricle__Systole_L
+  Right_ventricle__K_R := Right_ventricle__K_R0 + 0.25 * Neurohumoral_control__nH * (sigm_1(20 * (Right_ventricle__K_R0 - 0.4)) - sigm_1(20 * (Right_ventricle__K_R0 - 0.7)))
+  Left_ventricle__Systole_L_Exp := piecewise(0, geq(Left_ventricle__Cycle_Time, Left_ventricle__Systole_Length_L_Exp), 1)
+  Neurohumoral_control__nSum := Neurohumoral_control__Heart_Baro * Neurohumoral_control__nB + Neurohumoral_control__Heart_Stress * Neurohumoral_control__nS + Neurohumoral_control__Heart_Oxygen * Neurohumoral_control__nD + Neurohumoral_control__Heart_VO2 * Neurohumoral_control__nV + Neurohumoral_control__Heart_Base
+  Tissue_metabolism__gO_2 := Systemic_arteries__F_ALVL * min(Tissue_metabolism__AO_2 - Tissue_metabolism__VO_2, 1)
+  Systemic_arteries__F_ALVL := Systemic_microvessels__Y_ALVL / (Systemic_arteries__Vis / Systemic_arteries__Vis_norm) * (1 / Systemic_arteries__psi_AT1_ALVL) * (Systemic_arteries__P_AL - Systemic_veins__P_VL)
+  Glomerular_filtration__Psi_AT1_aa := Glomerular_filtration__A_AT1_aa + Glomerular_filtration__B_AT1_aa * Angiotensin__AT1_ANGII - Glomerular_filtration__C_AT1_aa / Angiotensin__AT1_ANGII
+  Sodium__Fi_filsod := Glomerular_filtration__GFR * Sodium__C_sod
+  Body_fluids__Fi_win := Body_fluids__Fi_win_norm * (0.25 + 1.5 / (1 + exp(2 - 2 * Hormonal_system__C_adh / Body_fluids__C_adh_norm)))
+  Left_ventricle__Heart_Rate := 60 / Left_ventricle__Cycle_Length
+  Neurohumoral_control__nB := min(r_minus(0.07, 30, Systemic_arteries__P_AL, 50 * Neurohumoral_control__psi_AT1_Baro), 1)
+  Right_ventricle__Systole_R_Exp := piecewise(0, geq(Right_ventricle__Cycle_Time, Right_ventricle__Systole_Length_R_Exp), 1)
+  Glomerular_filtration__R_e_dyne := 79.68 * Glomerular_filtration__R_e
+  Neurohumoral_control__nV := min(r_minus(30, 30, Tissue_metabolism__VO_2, 0), 1)
+  Neurohumoral_control__nD := min(r_plus(0.1, 10, Tissue_metabolism__DO_2, 0), 1)
+  Neurohumoral_control__nS := min(r_plus(10, 50, Neurohumoral_control__st * Neurohumoral_control__psi_AT1_Stress, 0), 1)
+  Sodium__Fi_md_sod := Sodium__Fi_filsod - Sodium__Fi_pt_sodreab
+  Right_ventricle__RA_PULSE := atrium_pulse_1(Left_ventricle__Cycle_Length, Right_ventricle__Systole_Length_R, Systemic_arteries__P_AL, Right_ventricle__Cycle_Time)
+  Systemic_veins__P_VL := Systemic_veins__P_0 + Right_ventricle__RA_PULSE + Systemic_veins__G_VL * (Systemic_veins__V_VL - Systemic_veins__w_VL)
+  Glomerular_filtration__Psi_AT1_preglom := Glomerular_filtration__A_AT1_preglom + Glomerular_filtration__B_AT1_preglom * Angiotensin__AT1_ANGII - Glomerular_filtration__C_AT1_preglom / Angiotensin__AT1_ANGII
+  Glomerular_filtration__R_a := Glomerular_filtration__R_aa / Glomerular_filtration__N_nephrons + Glomerular_filtration__R_preglom
+  Sodium__C_sod := 1.03 * (Sodium__M_sod - 410) / Body_fluids__TBW - 0.29 * Sodium__glucose + 78.44
+  Glomerular_filtration__R_e := Glomerular_filtration__R_ea / Glomerular_filtration__N_nephrons
+  Right_ventricle__Y_VLHR := mass_conductivity_2(Right_ventricle__Y_VLHR0 + Systemic_veins__P_VL * Right_ventricle__A_6 + Right_ventricle__RO_20 * Right_ventricle__A_7 - Right_ventricle__P_HR_S * Right_ventricle__A_10, Right_ventricle__m)
+  Glomerular_filtration__R_ea_0 := 125000000 * 128 * Glomerular_filtration__Vis * Glomerular_filtration__L_ea / (pi * pow(Glomerular_filtration__d_ea, 4))
+  Left_ventricle__LA_PULSE := atrium_pulse(Left_ventricle__Cycle_Length, Left_ventricle__Systole_Length_L, Systemic_arteries__P_AL, Left_ventricle__Cycle_Time)
+  Glomerular_filtration__RVR := Glomerular_filtration__R_a + (Glomerular_filtration__RBF - Glomerular_filtration__GFR) / Glomerular_filtration__RBF * Glomerular_filtration__R_e + Glomerular_filtration__R_v
+  Right_ventricle__P_HR := Right_ventricle__Systole_R * Right_ventricle__P_HR_S + Pulmonary_arteries__P_AR * (Coordination_of_LV_and_RV_systolic_time_intervals__Systole - Right_ventricle__Systole_R) + (1 - Coordination_of_LV_and_RV_systolic_time_intervals__Systole) * Right_ventricle__P_HR_D
+  Nervous_system__P_ra := 0.2787 * exp(0.2281 * Left_ventricle__CO)
+  Glomerular_filtration__beta_rsna := 1.5 * (Nervous_system__RSNA - 1) + 1
+  Left_ventricle__K_L := Left_ventricle__K_L0 + 0.25 * Neurohumoral_control__nH * (sigm(20 * (Left_ventricle__K_L0 - 0.4)) - sigm(20 * (Left_ventricle__K_L0 - 0.7)))
+  Neurohumoral_control__nH := piecewise(0, lt(Neurohumoral_control__H, 0), (1 - exp(-3 * Neurohumoral_control__H)) / (1 + 100 * exp(-3 * Neurohumoral_control__H)))
+  Left_ventricle__DTS_L := Left_ventricle__Systole_L - Left_ventricle__Systole_L_Exp
+  Diuresis__Fi_u := Glomerular_filtration__GFR - Diuresis__Fi_t_wreab
+  Right_ventricle__DTS_R := Right_ventricle__Systole_R - Right_ventricle__Systole_R_Exp
+  Glomerular_filtration__Vis := 1.23 * pow(1 - Systemic_arteries__Hct / 99, -1.7 - 9.86 * exp(-0.0607 * Systemic_arteries__Hct))
+  Glomerular_filtration__R_ea := Glomerular_filtration__R_ea_0 * Glomerular_filtration__Psi_AT1_ea
+  Left_ventricle__CO := Left_ventricle__SV * Left_ventricle__Heart_Rate / 1000
+  Sodium__Fi_u_sod := Sodium__Fi_dt_sod - Sodium__Fi_cd_sodreab
+  Tissue_metabolism__AO_2 := Tissue_metabolism__He * Tissue_metabolism__C_H * Tissue_metabolism__SpO_2 / 1000
+  Glomerular_filtration__RBF := (Left_ventricle__MAP - Glomerular_filtration__P_v + Glomerular_filtration__K_FG * Glomerular_filtration__R_e * (Left_ventricle__MAP - Glomerular_filtration__P_B - Glomerular_filtration__P_go)) / (Glomerular_filtration__R_a + Glomerular_filtration__R_e + Glomerular_filtration__R_v + Glomerular_filtration__K_FG * Glomerular_filtration__R_e * Glomerular_filtration__R_a)
+  Systemic_arteries__Vis := 1.23 * pow(1 - Systemic_arteries__Hct / 99, -1.7 - 9.86 * exp(-0.0607 * Systemic_arteries__Hct))
+  Glomerular_filtration__R_aa_0 := 125000000 * 128 * Glomerular_filtration__Vis * Glomerular_filtration__L_aa / (pi * pow(Glomerular_filtration__d_aa, 4))
+  Hormonal_system__C_anp := Hormonal_system__C_anp_norm * (7.427 - 6.554 / (1 + exp(Nervous_system__P_ra - 3.762)))
+  Right_ventricle__F_VLHR := valve(Systemic_veins__P_VL, Right_ventricle__P_HR, Right_ventricle__K_VLHR, Right_ventricle__Y_VLHR)
+  Sodium__Fi_dt_sod := Sodium__Fi_md_sod - Sodium__Fi_dt_sodreab
+  Body_fluids__V := 111.5 * Body_fluids__TBW + 650
+  Left_ventricle__P_HL_D := mass_elasticity_3(Left_ventricle__G_HL, Left_ventricle__m) * (Left_ventricle__V_HL - Left_ventricle__w_HL)
+  Left_ventricle__Y_VRHL := mass_conductivity_1(Left_ventricle__Y_VRHL0 + Left_ventricle__A_16 * Pulmonary_veins__P_VR, Left_ventricle__m)
+  Coordination_of_LV_and_RV_systolic_time_intervals__Systole := piecewise(0, and(eq(Left_ventricle__Systole_L, 0), eq(Right_ventricle__Systole_R, 0)), 1)
+  Glomerular_filtration__GFR := Glomerular_filtration__K_FG * (Glomerular_filtration__P_gh - Glomerular_filtration__P_B - Glomerular_filtration__P_go)
+  Pulmonary_arteries__P_AR := Pulmonary_arteries__G_AR * (Pulmonary_arteries__V_AR - Pulmonary_arteries__w_AR)
+  Pulmonary_veins__P_VR := Pulmonary_veins__P_0 + Left_ventricle__LA_PULSE + Pulmonary_veins__G_VR * (Pulmonary_veins__V_VR - Pulmonary_veins__w_VR)
+  Glomerular_filtration__P_gh := Left_ventricle__MAP - Glomerular_filtration__RBF * Glomerular_filtration__R_a
+  Right_ventricle__P_HR_D := mass_elasticity_2(Right_ventricle__G_HR, Right_ventricle__m) * (Right_ventricle__V_HR - Right_ventricle__w_HR)
+  Glomerular_filtration__R_aa := Glomerular_filtration__R_aa_0 * Glomerular_filtration__beta_rsna * Glomerular_filtration__sigma_tgf * Glomerular_filtration__sigma_myo * Glomerular_filtration__Psi_AT1_aa
+  Left_ventricle__TPR := Left_ventricle__MAP / Left_ventricle__CO
+  Body_fluids__V_ecf := 0.37 * Body_fluids__TBW + 2.7
+  Left_ventricle__MAP := (Left_ventricle__P_S + 2 * Left_ventricle__P_D) / 3
+  Left_ventricle__EF := Left_ventricle__SV / Left_ventricle__V_HL_KD * 100
+  Systemic_veins__V_VL := Body_fluids__V - Systemic_arteries__V_AL - Pulmonary_arteries__V_AR - Left_ventricle__V_HL - Right_ventricle__V_HR - Pulmonary_veins__V_VR
+  Neurohumoral_control__psi_AT1_Baro := Neurohumoral_control__sl_baro * (Angiotensin__AT1_ANGII / Neurohumoral_control__AT1_ANGII_norm) + 1 - Neurohumoral_control__sl_baro
+  Neurohumoral_control__psi_AT1_Stress := Neurohumoral_control__sl_stress * (Angiotensin__AT1_ANGII / Neurohumoral_control__AT1_ANGII_norm) + 1 - Neurohumoral_control__sl_stress
+  Right_ventricle__F_HRAR := valve(Right_ventricle__P_HR, Pulmonary_arteries__P_AR, Right_ventricle__K_HRAR, mass_conductivity_2(Right_ventricle__Y_HRAR, Right_ventricle__m))
+
+======================================================================
+Events (10)
+======================================================================
+  Event 'math_event': trigger = and(lt(Right_ventricle__V_HR, Right_ventricle__V_HR_KS), eq(Right_ventricle__Systole_R, 1))
+    assign Right_ventricle__Systole_R := 0
+    assign Right_ventricle__Systole_Length_R := Right_ventricle__Cycle_Time
+    assign Right_ventricle__P_AR_S := Pulmonary_arteries__P_AR
+  Event 'math_event_0': trigger = and(lt(Left_ventricle__V_HL, Left_ventricle__V_HL_KS), eq(Left_ventricle__Systole_L, 1))
+    assign Left_ventricle__Systole_L := 0
+    assign Left_ventricle__Systole_Length_L := Left_ventricle__Cycle_Time
+    assign Left_ventricle__P_S := Systemic_arteries__P_AL
+  Event 'math_event_2': trigger = gt(Systemic_veins__P_VL, Right_ventricle__P_HR)
+    assign Right_ventricle__F_VLHR_ep := Right_ventricle__F_VLHR
+  Event 'math_event_3': trigger = geq(Left_ventricle__Cycle_Time, Left_ventricle__Cycle_Length)
+    assign Left_ventricle__Cycle_Time := 0
+    assign Left_ventricle__V_HL_KD := Left_ventricle__V_HL
+    assign Left_ventricle__V_HL_KS := Left_ventricle__V_HL - Left_ventricle__K_L * Left_ventricle__SV_max * (sigm(0.03 * (Left_ventricle__V_HL - Left_ventricle__FS_threshold - 80)) - sigm(0.03 * (Left_ventricle__V_HL - Left_ventricle__FS_threshold - 260)))
+    assign Left_ventricle__Systole_Length_L_Exp := 0.25 / Neurohumoral_control__H + 0.2 * (1 - Left_ventricle__K_L)
+    assign Left_ventricle__Systole_L := 1
+    assign Left_ventricle__Systole_Length_L := 0.25 / Neurohumoral_control__H + 0.2 * (1 - Left_ventricle__K_L)
+    assign Left_ventricle__P_D := Systemic_arteries__P_AL
+    assign Left_ventricle__SV := Left_ventricle__K_L * Left_ventricle__SV_max * (sigm(0.03 * (Left_ventricle__V_HL - Left_ventricle__FS_threshold - 80)) - sigm(0.03 * (Left_ventricle__V_HL - Left_ventricle__FS_threshold - 260)))
+    assign Left_ventricle__Cycle_Length := 1 / Neurohumoral_control__H
+  Event 'math_event_3_1': trigger = geq(Right_ventricle__Cycle_Time, Left_ventricle__Cycle_Length)
+    assign Right_ventricle__V_HR_KD := Right_ventricle__V_HR
+    assign Right_ventricle__V_HR_KS := Right_ventricle__V_HR - Right_ventricle__K_R * Right_ventricle__SV_max * (sigm_1(0.03 * (Right_ventricle__V_HR - Right_ventricle__FS_threshold - 80)) - sigm_1(0.03 * (Right_ventricle__V_HR - Right_ventricle__FS_threshold - 260)))
+    assign Right_ventricle__Systole_Length_R_Exp := 0.25 / Neurohumoral_control__H + 0.2 * (1 - Right_ventricle__K_R)
+    assign Right_ventricle__Systole_R := 1
+    assign Right_ventricle__Systole_Length_R := 0.25 / Neurohumoral_control__H + 0.2 * (1 - Right_ventricle__K_R)
+    assign Right_ventricle__P_AR_D := Pulmonary_arteries__P_AR
+    assign Right_ventricle__Cycle_Time := 0
+  Event 'math_event_4': trigger = gt(Pulmonary_veins__P_VR, Left_ventricle__P_HL)
+    assign Left_ventricle__F_VRHL_ep := Left_ventricle__F_VRHL
+  Event 'math_event_5': trigger = gt(Left_ventricle__Cycle_Time, Left_ventricle__Cycle_Length - 0.2 * (Left_ventricle__Cycle_Length - Left_ventricle__Systole_Length_L))
+    assign Left_ventricle__F_VRHL_ap := Left_ventricle__F_VRHL
+  Event 'math_event_6': trigger = gt(Right_ventricle__Cycle_Time, Left_ventricle__Cycle_Length - 0.2 * (Left_ventricle__Cycle_Length - Right_ventricle__Systole_Length_R))
+    assign Right_ventricle__F_VLHR_ap := Right_ventricle__F_VLHR
+  Event 'math_event_8': trigger = eq(Coordination_of_LV_and_RV_systolic_time_intervals__Systole, 1)
+    assign Left_ventricle__F_HLAL_p := Left_ventricle__F_HLAL
+  Event 'math_event_8_1': trigger = eq(Coordination_of_LV_and_RV_systolic_time_intervals__Systole, 1)
+    assign Right_ventricle__F_HRAR_p := Right_ventricle__F_HRAR
+
+======================================================================
+Key variable candidates (by keyword search)
+======================================================================
+
+  [map]  keywords: ['map', 'pressure', 'arterial', '_pa', 'psa', 'p_a', 'mean']
+    Aldosterone__ksi_map                type=parameter          value=             1  name='ksi_map'  (matched 'map')
+    Left_ventricle__MAP                 type=parameter+rule     value=       90.0275  name='MAP'  (matched 'map')
+    Nervous_system__alpha_map           type=parameter          value=       1.22638  name='alpha_map'  (matched 'map')
+    Pulmonary_arteries__P_AR            type=parameter+rule     value=        13.273  name='P_AR'  (matched 'p_a')
+    Right_ventricle__P_AR_D             type=parameter          value=       12.0825  name='P_AR_D'  (matched 'p_a')
+    Right_ventricle__P_AR_S             type=parameter          value=       18.5647  name='P_AR_S'  (matched 'p_a')
+    Systemic_arteries__P_AL             type=parameter+rule     value=       89.8166  name='P_AL'  (matched 'p_a')
+
+  [hr]  keywords: ['hr', 'heart_rate', 'freq']
+    Glomerular_filtration__N_nephrons   type=parameter          value=    2.7500e+06  name='N_nephrons'  (matched 'hr')
+    Left_ventricle__FS_threshold        type=parameter          value=            20  name='FS_threshold'  (matched 'hr')
+    Left_ventricle__Heart_Rate          type=parameter+rule     value=       79.1721  name='Heart_Rate'  (matched 'heart_rate')
+    Right_ventricle__FS_threshold       type=parameter          value=            20  name='FS_threshold'  (matched 'hr')
+    Right_ventricle__F_HRAR             type=parameter+rule     value=             0  name='F_HRAR'  (matched 'hr')
+    Right_ventricle__F_HRAR_p           type=parameter          value=       514.084  name='F_HRAR_p'  (matched 'hr')
+    Right_ventricle__F_VLHR             type=parameter+rule     value=       50.1525  name='F_VLHR'  (matched 'hr')
+    Right_ventricle__F_VLHR_ap          type=parameter          value=       358.626  name='F_VLHR_ap'  (matched 'hr')
+    Right_ventricle__F_VLHR_ep          type=parameter          value=       494.366  name='F_VLHR_ep'  (matched 'hr')
+    Right_ventricle__G_HR               type=parameter          value=        0.0471  name='G_HR'  (matched 'hr')
+    Right_ventricle__K_HRAR             type=parameter          value=             0  name='K_HRAR'  (matched 'hr')
+    Right_ventricle__K_VLHR             type=parameter          value=             0  name='K_VLHR'  (matched 'hr')
+    Right_ventricle__P_HR               type=parameter+rule     value=       4.84509  name='P_HR'  (matched 'hr')
+    Right_ventricle__P_HR_D             type=parameter+rule     value=       4.84509  name='P_HR_D'  (matched 'hr')
+    Right_ventricle__P_HR_S             type=parameter+rule     value=       20.9558  name='P_HR_S'  (matched 'hr')
+    Right_ventricle__V_HR               type=parameter+rule     value=       83.0649  name='V_HR'  (matched 'hr')
+    Right_ventricle__V_HR_KD            type=parameter          value=       100.498  name='V_HR_KD'  (matched 'hr')
+    Right_ventricle__V_HR_KS            type=parameter          value=       37.9714  name='V_HR_KS'  (matched 'hr')
+    Right_ventricle__Y_HRAR             type=parameter          value=            57  name='Y_HRAR'  (matched 'hr')
+    Right_ventricle__Y_VLHR             type=parameter+rule     value=       109.304  name='Y_VLHR'  (matched 'hr')
+    Right_ventricle__Y_VLHR0            type=parameter          value=            90  name='Y_VLHR0'  (matched 'hr')
+    Right_ventricle__w_HR               type=parameter          value=             0  name='w_HR'  (matched 'hr')
+
+  [co]  keywords: ['co', 'cardiac_output', 'cop', 'q_co']
+    Coordination_of_LV_and_RV_systolic_time_intervals__Systole type=parameter+rule     value=             0  name='Systole'  (matched 'co')
+    Hormonal_system__glucose            type=parameter          value=             5  name='glucose'  (matched 'co')
+    Left_ventricle__CO                  type=parameter+rule     value=       4.95035  name='CO'  (matched 'co')
+    Neurohumoral_control__AT1_ANGII_norm type=parameter          value=         16.63  name='AT1_ANGII_norm'  (matched 'co')
+    Neurohumoral_control__A_12          type=parameter          value=       0.19336  name='A_12'  (matched 'co')
+    Neurohumoral_control__H             type=parameter+rule     value=       1.31136  name='H'  (matched 'co')
+    Neurohumoral_control__Heart_Baro    type=parameter          value=           0.6  name='Heart_Baro'  (matched 'co')
+    Neurohumoral_control__Heart_Base    type=parameter          value=        0.1357  name='Heart_Base'  (matched 'co')
+    Neurohumoral_control__Heart_Oxygen  type=parameter          value=          1.75  name='Heart_Oxygen'  (matched 'co')
+    Neurohumoral_control__Heart_Stress  type=parameter          value=           1.5  name='Heart_Stress'  (matched 'co')
+    Neurohumoral_control__Heart_VO2     type=parameter          value=             1  name='Heart_VO2'  (matched 'co')
+    Neurohumoral_control__nB            type=parameter+rule     value=      0.660731  name='nB'  (matched 'co')
+    Neurohumoral_control__nD            type=parameter+rule     value=      0.150627  name='nD'  (matched 'co')
+    Neurohumoral_control__nH            type=parameter+rule     value=      0.331634  name='nH'  (matched 'co')
+    Neurohumoral_control__nS            type=parameter+rule     value=      0.177995  name='nS'  (matched 'co')
+    Neurohumoral_control__nSum          type=parameter+rule     value=       1.40408  name='nSum'  (matched 'co')
+    Neurohumoral_control__nV            type=parameter+rule     value=      0.341349  name='nV'  (matched 'co')
+    Neurohumoral_control__psi_AT1_Baro  type=parameter+rule     value=      0.988229  name='psi_AT1_Baro'  (matched 'co')
+    Neurohumoral_control__psi_AT1_Stress type=parameter+rule     value=      0.995407  name='psi_AT1_Stress'  (matched 'co')
+    Neurohumoral_control__sl_baro       type=parameter          value=        0.3457  name='sl_baro'  (matched 'co')
+    Neurohumoral_control__sl_stress     type=parameter          value=        0.1349  name='sl_stress'  (matched 'co')
+    Neurohumoral_control__st            type=parameter          value=          0.25  name='st'  (matched 'co')
+    Sodium__glucose                     type=parameter          value=             5  name='glucose'  (matched 'co')
+
+  [volume]  keywords: ['blood_volume', 'bv', 'total_volume']
+    (no matches)
+
+  [sodium]  keywords: ['sodium', 'na']
+    Coordination_of_LV_and_RV_systolic_time_intervals__Systole type=parameter+rule     value=             0  name='Systole'  (matched 'na')
+    Glomerular_filtration__beta_rsna    type=parameter+rule     value=       1.32688  name='beta_rsna'  (matched 'na')
+    Hormonal_system__C_adh              type=parameter          value=        3.2746  name='C_adh'  (matched 'na')
+    Hormonal_system__C_anp              type=parameter+rule     value=       43.7338  name='C_anp'  (matched 'na')
+    Hormonal_system__C_anp_norm         type=parameter          value=            36  name='C_anp_norm'  (matched 'na')
+    Hormonal_system__glucose            type=parameter          value=             5  name='glucose'  (matched 'na')
+    Hormonal_system__osmolality         type=parameter          value=       285.237  name='osmolality'  (matched 'na')
+    Hormonal_system__urea               type=parameter          value=             5  name='urea'  (matched 'na')
+    Nervous_system__N_rsna              type=parameter          value=             1  name='N_rsna'  (matched 'na')
+    Nervous_system__RSNA                type=parameter          value=       1.21792  name='RSNA'  (matched 'na')
+    Pulmonary_arteries__A_18            type=parameter          value=            40  name='A_18'  (matched 'na')
+    Pulmonary_arteries__A_19            type=parameter          value=          0.02  name='A_19'  (matched 'na')
+    Pulmonary_arteries__F_ARVR          type=parameter+rule     value=       58.4373  name='F_ARVR'  (matched 'na')
+    Pulmonary_arteries__G_AR            type=parameter+rule     value=      0.187281  name='G_AR'  (matched 'na')
+    Pulmonary_arteries__G_AR0           type=parameter          value=         0.125  name='G_AR0'  (matched 'na')
+    Pulmonary_arteries__P_AR            type=parameter+rule     value=        13.273  name='P_AR'  (matched 'na')
+    Pulmonary_arteries__V_AR            type=parameter+rule     value=       157.629  name='V_AR'  (matched 'na')
+    Pulmonary_arteries__Vis_norm        type=parameter          value=          4.65  name='Vis_norm'  (matched 'na')
+    Pulmonary_arteries__m               type=parameter          value=            70  name='m'  (matched 'na')
+    Pulmonary_arteries__w_AR            type=parameter+rule     value=       86.7566  name='w_AR'  (matched 'na')
+    Pulmonary_arteries__w_AR_nom        type=parameter          value=       139.211  name='w_AR_nom'  (matched 'na')
+    Pulmonary_microvessels__A_13        type=parameter          value=          0.65  name='A_13'  (matched 'na')
+    Pulmonary_microvessels__A_14        type=parameter          value=       0.08265  name='A_14'  (matched 'na')
+    Pulmonary_microvessels__Y_ARVR      type=parameter+rule     value=       15.2889  name='Y_ARVR'  (matched 'na')
+    Pulmonary_microvessels__Y_ARVR0     type=parameter          value=            15  name='Y_ARVR0'  (matched 'na')
+    Pulmonary_microvessels__m           type=parameter          value=            70  name='m'  (matched 'na')
+    Pulmonary_veins__A_11               type=parameter          value=        0.0325  name='A_11'  (matched 'na')
+    Pulmonary_veins__G_VR               type=parameter+rule     value=     0.0661546  name='G_VR'  (matched 'na')
+    Pulmonary_veins__G_VR0              type=parameter          value=        0.0108  name='G_VR0'  (matched 'na')
+    Pulmonary_veins__P_0                type=parameter          value=             2  name='P_0'  (matched 'na')
+    Pulmonary_veins__P_VR               type=parameter+rule     value=       9.44991  name='P_VR'  (matched 'na')
+    Pulmonary_veins__V_VR               type=parameter+rule     value=       418.441  name='V_VR'  (matched 'na')
+    Pulmonary_veins__m                  type=parameter          value=            70  name='m'  (matched 'na')
+    Pulmonary_veins__w_VR               type=parameter          value=       305.828  name='w_VR'  (matched 'na')
+    Renin__v_RSNA                       type=parameter          value=       1.15011  name='v_RSNA'  (matched 'na')
+    Sodium__C_anp_norm                  type=parameter          value=            36  name='C_anp_norm'  (matched 'sodium')
+    Sodium__C_sod                       type=parameter+rule     value=       143.138  name='C_sod'  (matched 'sodium')
+    Sodium__Fi_cd_sodreab               type=parameter          value=      0.891128  name='Fi_cd_sodreab'  (matched 'sodium')
+    Sodium__Fi_dt_sod                   type=parameter+rule     value=      0.947624  name='Fi_dt_sod'  (matched 'sodium')
+    Sodium__Fi_dt_sodreab               type=parameter          value=      0.983577  name='Fi_dt_sodreab'  (matched 'sodium')
+    Sodium__Fi_filsod                   type=parameter+rule     value=       15.7808  name='Fi_filsod'  (matched 'sodium')
+    Sodium__Fi_md_sod                   type=parameter+rule     value=        1.9312  name='Fi_md_sod'  (matched 'sodium')
+    Sodium__Fi_pt_sodreab               type=parameter          value=       13.8496  name='Fi_pt_sodreab'  (matched 'sodium')
+    Sodium__Fi_sodin                    type=parameter          value=        0.0565  name='Fi_sodin'  (matched 'sodium')
+    Sodium__Fi_u_sod                    type=parameter+rule     value=     0.0564965  name='Fi_u_sod'  (matched 'sodium')
+    Sodium__M_sod                       type=parameter+rule     value=        2831.4  name='M_sod'  (matched 'sodium')
+    Sodium__eta_cd_sodreab              type=parameter          value=      0.940381  name='eta_cd_sodreab'  (matched 'sodium')
+    Sodium__eta_dt_sodreab              type=parameter          value=      0.509308  name='eta_dt_sodreab'  (matched 'sodium')
+    Sodium__eta_pt_sodreab              type=parameter          value=      0.877623  name='eta_pt_sodreab'  (matched 'sodium')
+    Sodium__gamma_at                    type=parameter          value=       0.99731  name='gamma_at'  (matched 'sodium')
+    Sodium__gamma_filsod                type=parameter          value=       1.08763  name='gamma_filsod'  (matched 'sodium')
+    Sodium__gamma_rsna                  type=parameter          value=       1.01136  name='gamma_rsna'  (matched 'sodium')
+    Sodium__glucose                     type=parameter          value=             5  name='glucose'  (matched 'sodium')
+    Sodium__lambda_anp                  type=parameter          value=      0.998417  name='lambda_anp'  (matched 'sodium')
+    Sodium__lambda_dt                   type=parameter          value=       1.04652  name='lambda_dt'  (matched 'sodium')
+    Sodium__n_eps_dt                    type=parameter          value=           0.5  name='n_eps_dt'  (matched 'sodium')
+    Sodium__n_eta_cd                    type=parameter          value=           0.9  name='n_eta_cd'  (matched 'sodium')
+    Sodium__n_eta_pt                    type=parameter          value=           0.8  name='n_eta_pt'  (matched 'sodium')
+    Sodium__psi_al                      type=parameter          value=       1.01862  name='psi_al'  (matched 'sodium')
+    timeScale_Sodium                    type=parameter          value=            60  name='timeScale_Sodium'  (matched 'sodium')
+
+  [raas]  keywords: ['renin', 'angiotensin', 'aldosterone', 'ang1', 'ang2', 'ace']
+    Aldosterone__C_K                    type=parameter          value=           4.5  name='C_K'  (matched 'aldosterone')
+    Aldosterone__C_al                   type=parameter          value=       108.209  name='C_al'  (matched 'aldosterone')
+    Aldosterone__C_al_norm              type=parameter          value=            85  name='C_al_norm'  (matched 'aldosterone')
+    Aldosterone__N_al                   type=parameter          value=       1.27305  name='N_al'  (matched 'aldosterone')
+    Aldosterone__N_als                  type=parameter          value=       1.27305  name='N_als'  (matched 'aldosterone')
+    Aldosterone__T_al                   type=parameter          value=            30  name='T_al'  (matched 'aldosterone')
+    Aldosterone__ksi_at                 type=parameter          value=       1.27305  name='ksi_at'  (matched 'aldosterone')
+    Aldosterone__ksi_k_sod              type=parameter          value=             1  name='ksi_k_sod'  (matched 'aldosterone')
+    Aldosterone__ksi_map                type=parameter          value=             1  name='ksi_map'  (matched 'aldosterone')
+    Angiotensin__ANG17                  type=parameter+rule     value=       14.1233  name='ANG17'  (matched 'angiotensin')
+    Angiotensin__ANGI                   type=parameter+rule     value=       7.50523  name='ANGI'  (matched 'angiotensin')
+    Angiotensin__ANGII                  type=parameter+rule     value=       4.71802  name='ANGII'  (matched 'angiotensin')
+    Angiotensin__ANGIV                  type=parameter+rule     value=       1.33297  name='ANGIV'  (matched 'angiotensin')
+    Angiotensin__AT1_ANGII              type=parameter+rule     value=       16.0637  name='AT1_ANGII'  (matched 'angiotensin')
+    Angiotensin__AT2_ANGII              type=parameter+rule     value=        5.3092  name='AT2_ANGII'  (matched 'angiotensin')
+    Angiotensin__PRA                    type=parameter+rule     value=       27.8513  name='PRA'  (matched 'angiotensin')
+    Angiotensin__X_PRC_PRA              type=parameter          value=       1.01667  name='X_PRC_PRA'  (matched 'angiotensin')
+    Angiotensin__c_ACE                  type=parameter          value=      0.901667  name='c_ACE'  (matched 'angiotensin')
+    Angiotensin__c_ACE2                 type=parameter          value=          0.04  name='c_ACE2'  (matched 'angiotensin')
+    Angiotensin__c_ANGII_ANGIV          type=parameter          value=      0.391667  name='c_ANGII_ANGIV'  (matched 'angiotensin')
+    Angiotensin__c_AT1                  type=parameter          value=      0.196667  name='c_AT1'  (matched 'angiotensin')
+    Angiotensin__c_AT2                  type=parameter          value=         0.065  name='c_AT2'  (matched 'angiotensin')
+    Angiotensin__c_chym                 type=parameter          value=     0.0183333  name='c_chym'  (matched 'angiotensin')
+    Angiotensin__c_nep                  type=parameter          value=     0.0183333  name='c_nep'  (matched 'angiotensin')
+    Angiotensin__h_ANG17                type=parameter          value=            30  name='h_ANG17'  (matched 'angiotensin')
+    Angiotensin__h_ANGI                 type=parameter          value=          0.25  name='h_ANGI'  (matched 'angiotensin')
+    Angiotensin__h_ANGII                type=parameter          value=           0.9  name='h_ANGII'  (matched 'angiotensin')
+    Angiotensin__h_ANGIV                type=parameter          value=           0.5  name='h_ANGIV'  (matched 'angiotensin')
+    Angiotensin__h_AT1                  type=parameter          value=            12  name='h_AT1'  (matched 'angiotensin')
+    Angiotensin__h_AT2                  type=parameter          value=            12  name='h_AT2'  (matched 'angiotensin')
+    Renin__AT1_ANGII_norm               type=parameter          value=         16.63  name='AT1_ANGII_norm'  (matched 'renin')
+    Renin__Fi_md_sod_0                  type=parameter          value=          3.32  name='Fi_md_sod_0'  (matched 'renin')
+    Renin__PRC                          type=parameter+rule     value=       27.3948  name='PRC'  (matched 'renin')
+    Renin__PRC_nom                      type=parameter          value=            20  name='PRC_nom'  (matched 'renin')
+    Renin__R_sec                        type=parameter          value=       1.58238  name='R_sec'  (matched 'renin')
+    Renin__h_renin                      type=parameter          value=            12  name='h_renin'  (matched 'renin')
+    Renin__slope_AT1_PRC                type=parameter          value=           1.2  name='slope_AT1_PRC'  (matched 'renin')
+    Renin__tau_MD_renin                 type=parameter          value=        0.0959  name='tau_MD_renin'  (matched 'renin')
+    Renin__v_AT1_ANGII                  type=parameter          value=       1.04245  name='v_AT1_ANGII'  (matched 'renin')
+    Renin__v_MD_sod                     type=parameter          value=       1.14246  name='v_MD_sod'  (matched 'renin')
+    Renin__v_RSNA                       type=parameter          value=       1.15011  name='v_RSNA'  (matched 'renin')
+    timeScale_Aldosterone               type=parameter          value=            60  name='timeScale_Aldosterone'  (matched 'aldosterone')
+    timeScale_Angiotensin               type=parameter          value=            60  name='timeScale_Angiotensin'  (matched 'angiotensin')
+    timeScale_Renin                     type=parameter          value=            60  name='timeScale_Renin'  (matched 'renin')
+
+  [kidney]  keywords: ['diuresis', 'urine', 'gfr', 'kidney']
+    Diuresis__Fi_t_wreab                type=parameter          value=      0.108768  name='Fi_t_wreab'  (matched 'diuresis')
+    Diuresis__Fi_u                      type=parameter+rule     value=    0.00148055  name='Fi_u'  (matched 'diuresis')
+    Diuresis__mu_adh                    type=parameter          value=      0.890263  name='mu_adh'  (matched 'diuresis')
+    Glomerular_filtration__GFR          type=parameter+rule     value=      0.110249  name='GFR'  (matched 'gfr')
+
+======================================================================
+Time units
+======================================================================
+  Predpolagaemye edinitsy vremeni: second (declared in model.timeUnits)

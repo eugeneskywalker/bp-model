@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Angiotensin" name="Angiotensin">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Angiotensin module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">Describes angiotensin-I generation with consistent formation of angiotensin II, -IV, -(1-7), and activation of AT1/AT2 receptors.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">References</span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+            </span>
+          </li>
+        </ol>
+        <p>
+          <span style="font-family: Arial;"> </span>
+        </p>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfUnitDefinitions>
+      <unitDefinition id="fmol_per_mL_per_min" name="fmol/mL/min">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-15"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="min" name="min">
+        <listOfUnits>
+          <unit exponent="1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="pg_per_mL" name="pg/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="gram" multiplier="1.0" scale="-12"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_min" name="1/min">
+        <listOfUnits>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="fmol_per_mL" name="fmol/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-15"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="fmol_per_min_per_pg" name="fmol/min/pg">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-15"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+          <unit exponent="-1" kind="gram" multiplier="1.0" scale="-12"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="false" id="ANG17" name="ANG17" units="fmol_per_mL" value="14.123265173905127">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma angiotensin-(1-7) concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="ANGI" name="ANGI" units="fmol_per_mL" value="7.505229887340935">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma angiotensin I concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="ANGII" name="ANGII" units="fmol_per_mL" value="4.718022805484282">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma angiotensin II concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="ANGIV" name="ANGIV" units="fmol_per_mL" value="1.3329722759385432">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma angiotensin IV concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="AT1_ANGII" name="AT1_ANGII" units="fmol_per_mL" value="16.063731351632587">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Concentration of AT1- bound angiotensin II</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="AT2_ANGII" name="AT2_ANGII" units="fmol_per_mL" value="5.309201144760308">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Concentration of AT2- bound angiotensin II</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="PRA" name="PRA" units="fmol_per_mL_per_min" value="27.85132257757305">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma renin activity</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="PRC" name="PRC" units="pg_per_mL" value="27.394761482702332">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma renin concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="X_PRC_PRA" name="X_PRC_PRA" units="fmol_per_min_per_pg" value="1.016666">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Equilibrium ratio of plasma renin activity to plasma renin concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="c_ACE" name="c_ACE" units="per_min" value="0.9016666">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Rate of conversion of angiotensin I to angiotensin II by ACE</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="c_ACE2" name="c_ACE2" units="per_min" value="0.04">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Rate of conversion of angiotensin II to angiotensin-(1-7) by ACE2</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="c_ANGII_ANGIV" name="c_ANGII_ANGIV" units="per_min" value="0.3916666">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Rate of conversion of angiotensin II to angiotensin IV</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="c_AT1" name="c_AT1" units="per_min" value="0.1966666">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Rate of angiotensin II binding to AT1 receptors</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="c_AT2" name="c_AT2" units="per_min" value="0.065">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Rate of angiotensin II binding to AT2 receptors</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="c_chym" name="c_chym" units="per_min" value="0.01833333">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Rate of conversion of angiotensin I to angiotensin II by chymase</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="c_nep" name="c_nep" units="per_min" value="0.01833333">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Rate of conversion of angiotensin I to angiotensin-(1-7) by neprilysin</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="h_ANG17" name="h_ANG17" units="min" value="30.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Half-life of angiotensin (1-7)</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="h_ANGI" name="h_ANGI" units="min" value="0.25">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Half-life of angiotensin I</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="h_ANGII" name="h_ANGII" units="min" value="0.9">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Half-life of angiotensin II</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="h_ANGIV" name="h_ANGIV" units="min" value="0.5">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Half-life of angiotensin IV</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="h_AT1" name="h_AT1" units="min" value="12.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Half-life of AT1-bound angiotensin II</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="h_AT2" name="h_AT2" units="min" value="12.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Half-life of AT2-bound angiotensin II</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <rateRule metaid="ANG17_Assignment_rate" variable="ANG17">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci>c_nep</ci>
+                <ci>ANGI</ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci>c_ACE2</ci>
+                <ci>ANGII</ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <ln/>
+                  <cn>2</cn>
+                </apply>
+                <ci>h_ANG17</ci>
+              </apply>
+              <ci>ANG17</ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule metaid="ANGII_Assignment_rate" variable="ANGII">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <ci>c_ACE</ci>
+                  <ci>c_chym</ci>
+                </apply>
+                <ci>ANGI</ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <plus/>
+                      <ci>c_ACE2</ci>
+                      <ci>c_ANGII_ANGIV</ci>
+                    </apply>
+                    <ci>c_AT1</ci>
+                  </apply>
+                  <ci>c_AT2</ci>
+                </apply>
+                <ci>ANGII</ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <ln/>
+                  <cn>2</cn>
+                </apply>
+                <ci>h_ANGII</ci>
+              </apply>
+              <ci>ANGII</ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule metaid="ANGIV_Assignment_rate" variable="ANGIV">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci>c_ANGII_ANGIV</ci>
+              <ci>ANGII</ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <ln/>
+                  <cn>2</cn>
+                </apply>
+                <ci>h_ANGIV</ci>
+              </apply>
+              <ci>ANGIV</ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule metaid="ANGI_Assignment_rate" variable="ANGI">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <ci>PRA</ci>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <plus/>
+                    <ci>c_ACE</ci>
+                    <ci>c_chym</ci>
+                  </apply>
+                  <ci>c_nep</ci>
+                </apply>
+                <ci>ANGI</ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <ln/>
+                  <cn>2</cn>
+                </apply>
+                <ci>h_ANGI</ci>
+              </apply>
+              <ci>ANGI</ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule metaid="AT1_ANGII_Assignment_rate" variable="AT1_ANGII">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci>c_AT1</ci>
+              <ci>ANGII</ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <ln/>
+                  <cn>2</cn>
+                </apply>
+                <ci>h_AT1</ci>
+              </apply>
+              <ci>AT1_ANGII</ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule metaid="AT2_ANGII_Assignment_rate" variable="AT2_ANGII">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci>c_AT2</ci>
+              <ci>ANGII</ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <ln/>
+                  <cn>2</cn>
+                </apply>
+                <ci>h_AT2</ci>
+              </apply>
+              <ci>AT2_ANGII</ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule metaid="PRA_Assignment_rule" variable="PRA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>PRC</ci>
+            <ci>X_PRC_PRA</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="AT1_ANGII_port" comp:idRef="AT1_ANGII"/>
+      <comp:port comp:id="PRC_port" comp:idRef="PRC"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Sodium" name="Sodium" timeUnits="min">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Sodium module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">Calculates sodium concentration in blood.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <p>
+              <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+              </span>
+            </p>
+          </li>
+        </ol>
+        <p>
+          <span style="font-family: Arial;"> </span>
+        </p>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfUnitDefinitions>
+      <unitDefinition id="min" name="min">
+        <listOfUnits>
+          <unit exponent="1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="pg_per_mL" name="pg/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="gram" multiplier="1.0" scale="-12"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mEq" name="mEq">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="L_per_min" name="L/min">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmol_per_L" name="mmol/L">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mEq_per_min" name="mEq/min">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="ng_per_L" name="ng/L">
+        <listOfUnits>
+          <unit exponent="1" kind="gram" multiplier="1.0" scale="-9"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="fmol_per_mL" name="fmol/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-15"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mEq_per_L" name="mEq/L">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="false" id="AT1_ANGII" name="AT1_ANGII" units="fmol_per_mL" value="16.063731351632587">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Concentration of AT1- bound angiotensin II</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="C_al" name="C_al" units="pg_per_mL" value="108.20909422518257">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma aldosterone concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="C_anp" name="C_anp" units="ng_per_L" value="43.73384938644252">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma concentration of atrial natriuretic peptide (atriopeptin)</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="C_anp_norm" name="C_anp_norm" units="ng_per_L" value="36.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Normal plasma level of atrial natriuretic peptide (atriopeptin)</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="C_sod" name="C_sod" units="mEq_per_L" value="143.13837685880534">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Serum sodium concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_cd_sodreab" name="Fi_cd_sodreab" units="mEq_per_min" value="0.8911279910935158">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Absolute collecting duct sodium reabsorption rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_dt_sod" name="Fi_dt_sod" units="mEq_per_min" value="0.9476244523122496">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Distal tubule sodium outflow</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_dt_sodreab" name="Fi_dt_sodreab" units="mEq_per_min" value="0.9835765041870822">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Absolute distal tubule sodium reabsorption rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_filsod" name="Fi_filsod" units="mEq_per_min" value="15.78081370777721">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Amount of sodium filtered from the glomerulus to the proximal tubule per unit time (filtered sodium load)</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_md_sod" name="Fi_md_sod" units="mEq_per_min" value="1.9312009564993318">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Macula densa sodium flow</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_pt_sodreab" name="Fi_pt_sodreab" units="mEq_per_min" value="13.849612751277878">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Absolute proximal tubular sodium reabsorption rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="Fi_sodin" name="Fi_sodin" units="mEq_per_min" value="0.0565">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Sodium intake</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_u_sod" name="Fi_u_sod" units="mEq_per_min" value="0.05649646121873375">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Urine sodium flow</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="GFR" name="GFR" units="L_per_min" value="0.11024865625899706">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Glomerular filtration rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="M_sod" name="M_sod" units="mEq" value="2831.3985125674694">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total exchangeable sodium</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="RSNA" name="RSNA" units="dimensionless" value="1.217923202807005">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Renal sympathetic nerve activity</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="TBW" name="TBW" units="litre" value="37.70372889523893">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total body water</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="eta_cd_sodreab" name="eta_cd_sodreab" units="dimensionless" value="0.940380958848329">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Fractional collecting duct sodium reabsorption</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="eta_dt_sodreab" name="eta_dt_sodreab" units="dimensionless" value="0.5093082109745851">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Fractional distal tubule sodium reabsorption</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="eta_pt_sodreab" name="eta_pt_sodreab" units="dimensionless" value="0.8776234868327744">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Fractional sodium reabsorption in the proximal tubule and the loop of Henle</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="gamma_at" name="gamma_at" units="dimensionless" value="0.9973101637010233">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of AT1-bound angiotensin II on eta_pt_sodreab</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="gamma_filsod" name="gamma_filsod" units="dimensionless" value="1.0876304652789641">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of filtered sodium load on eta_pt_sodreab</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="gamma_rsna" name="gamma_rsna" units="dimensionless" value="1.0113620220301254">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of renal sympathetic nerve activity on eta_pt_sodreab</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="glucose" name="glucose" units="mmol_per_L" value="5.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma glucose concentration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="lambda_anp" name="lambda_anp" units="dimensionless" value="0.9984170850376596">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of atriopeptin on eta_cd_sodreab</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="lambda_dt" name="lambda_dt" units="dimensionless" value="1.046524291012395">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of distal tubule sodium outflow on eta_cd_sodreab</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="n_eps_dt" name="n_eps_dt" units="dimensionless" value="0.5">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Normal fractional distal sodium reabsorption</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="n_eta_cd" name="n_eta_cd" units="dimensionless" value="0.9">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Normal fractional collecting duct sodium reabsorption</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="n_eta_pt" name="n_eta_pt" units="dimensionless" value="0.8">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Normal fractional sodium reabsorption in the proximal tubule and the loop of Henle</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="psi_al" name="psi_al" units="dimensionless" value="1.0186164219491702">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of aldosterone concentration on eta_dt_sodreab</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation_30" variable="Fi_filsod">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>GFR</ci>
+            <ci>C_sod</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_38" variable="Fi_md_sod">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>Fi_filsod</ci>
+            <ci>Fi_pt_sodreab</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_41" variable="C_sod">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn>1.03</cn>
+                  <apply>
+                    <minus/>
+                    <ci>M_sod</ci>
+                    <cn>410</cn>
+                  </apply>
+                </apply>
+                <ci>TBW</ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn>0.29</cn>
+                <ci>glucose</ci>
+              </apply>
+            </apply>
+            <cn>78.44</cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_52" variable="Fi_u_sod">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>Fi_dt_sod</ci>
+            <ci>Fi_cd_sodreab</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_60" variable="Fi_dt_sod">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>Fi_md_sod</ci>
+            <ci>Fi_dt_sodreab</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_7" variable="M_sod">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>Fi_sodin</ci>
+            <ci>Fi_u_sod</ci>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="AT1_ANGII_port" comp:idRef="AT1_ANGII"/>
+      <comp:port comp:id="C_al_port" comp:idRef="C_al"/>
+      <comp:port comp:id="C_anp_port" comp:idRef="C_anp"/>
+      <comp:port comp:id="C_sod_port" comp:idRef="C_sod"/>
+      <comp:port comp:id="Fi_md_sod_port" comp:idRef="Fi_md_sod"/>
+      <comp:port comp:id="GFR_port" comp:idRef="GFR"/>
+      <comp:port comp:id="RSNA_port" comp:idRef="RSNA"/>
+      <comp:port comp:id="TBW_port" comp:idRef="TBW"/>
+      <comp:port comp:id="eta_pt_sodreab_port" comp:idRef="eta_pt_sodreab"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

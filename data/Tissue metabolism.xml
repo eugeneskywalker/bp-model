@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Tissue_metabolism" name="Tissue metabolism" timeUnits="second">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Tissue metabolism module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">The module calculates oxygen consumption in tissues and oxygen debt based on the amount of blood flow through the tissues <i>F<sub>ALVL</sub>
+              </i>.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span> </span>
+          </li>
+        </ol>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfFunctionDefinitions>
+      <functionDefinition id="sgn">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>x</ci>
+            </bvar>
+            <bvar>
+              <ci>y</ci>
+            </bvar>
+            <piecewise>
+              <piece>
+                <cn>0</cn>
+                <apply>
+                  <and/>
+                  <apply>
+                    <leq/>
+                    <ci>x</ci>
+                    <cn>0</cn>
+                  </apply>
+                  <apply>
+                    <leq/>
+                    <ci>y</ci>
+                    <cn>0</cn>
+                  </apply>
+                </apply>
+              </piece>
+              <otherwise>
+                <ci>y</ci>
+              </otherwise>
+            </piecewise>
+          </lambda>
+        </math>
+      </functionDefinition>
+    </listOfFunctionDefinitions>
+    <listOfUnitDefinitions>
+      <unitDefinition id="per_mL" name="1/mL">
+        <listOfUnits>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_g" name="mL/g">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="gram" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="g_per_L" name="g/L">
+        <listOfUnits>
+          <unit exponent="1" kind="gram" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s" name="mL/s">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL" name="mL">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="false" id="AO_2" name="AO_2" units="dimensionless" value="0.1877876">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Arterial oxygen content</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_1" name="A_1" units="per_mL" value="8.0E-4">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total metabolic intensity</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="A_2" name="A_2" units="dimensionless" value="0.3752">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Organism functional status</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="C_H" name="C_H" units="mL_per_g" value="1.34">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Oxygen capacity of hemoglobin</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="DO_2" name="DO_2" units="mL" value="10.820504981399063">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Oxygen debt</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_ALVL" name="F_ALVL" units="mL_per_s" value="76.31977722212403">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood flow through systemic microvessels</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="He" name="He" units="g_per_L" value="143.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Hemoglobin</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="RO_2" name="RO_2" units="mL_per_s" value="4.2">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Oxygen demand</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="SpO_2" name="SpO_2" units="dimensionless" value="0.98">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Arterial oxygen saturation</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="VO_2" name="VO_2" units="dimensionless" value="0.13692856080710486">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Venous oxygen content</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="gO_2" name="gO_2" units="mL_per_s" value="3.881550540933032">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Oxygen consumption</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation_29" variable="gO_2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>F_ALVL</ci>
+            <apply>
+              <min/>
+              <apply>
+                <minus/>
+                <ci>AO_2</ci>
+                <ci>VO_2</ci>
+              </apply>
+              <cn>1</cn>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_30" variable="VO_2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>A_1</ci>
+            <apply>
+              <minus/>
+              <ci>gO_2</ci>
+              <ci>RO_2</ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule metaid="math_equation_31" variable="DO_2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>sgn</ci>
+            <ci>DO_2</ci>
+            <apply>
+              <times/>
+              <ci>A_2</ci>
+              <apply>
+                <minus/>
+                <ci>RO_2</ci>
+                <ci>gO_2</ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule metaid="math_equation_55" variable="AO_2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <ci>He</ci>
+                <ci>C_H</ci>
+              </apply>
+              <ci>SpO_2</ci>
+            </apply>
+            <cn>1000</cn>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="DO_2_port" comp:idRef="DO_2"/>
+      <comp:port comp:id="F_ALVL_port" comp:idRef="F_ALVL"/>
+      <comp:port comp:id="VO_2_port" comp:idRef="VO_2"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

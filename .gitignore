@@ -1,0 +1,50 @@
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ─────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+# ── Project-specific: keep in repo ──────────────────────────────────────────
+# (results/*.png, *.csv, *.json, *.md are intentionally tracked)
+# Only exclude large / generated / sensitive files below.
+
+# SBML model file (large; downloaded via src/download_model.py)
+data/CVS model flat.xml
+data/*.xml
+
+# Simulation trajectory CSVs that are large or transient
+# (sweep summary and calibrated trajectory CSVs are kept)
+results/baseline_simulation.csv
+
+# Claude Code project settings (local only)
+.claude/
+
+# Temporary / scratch
+hello.py
+*.tmp
+*.bak

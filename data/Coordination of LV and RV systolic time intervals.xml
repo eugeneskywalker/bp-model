@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Coordination_of_LV_and_RV_systolic_time_intervals" name="Coordination of LV and RV systolic time intervals">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-size: x-large;">Coordination of LV and RV systolic time intervals</span>
+        </h1>
+        <p>
+          <span style="font-size: medium;">One of the main ideas of the model constructed by Proshin and Solodyannikov (2006) is the use of discrete events that determine the instantaneous change in the parameters of the left ventricle (LV) and right ventricle (RV) at the moment of a cardiac cycle start (diastole to systole transition), and at the moment when blood ejection from the ventricles stops. Since the LV and RV ejection time is different (Leighton et al., 1971; Hirschfeld et al., 1975), the model contains 2 discrete events of systole to diastole transition in the LV and RV modules, respectively. Each of these 2 events, in particular, changes the value of the corresponding indicator <i>Systole<sub>L</sub>
+            </i> or <i>Systole<sub>R</sub>
+            </i> from 1 (ejection is in progress) to 0 (ejection is finished). The common indicator <i>Systole</i> tracing the moment when blood ejection from both ventricles comes to the end is placed into the current module. It is equal to 0 if <i>Systole<sub>L</sub>
+            </i> = 0 and <i>Systole<sub>R</sub>
+            </i> = 0, and 1 otherwise.</span>
+        </p>
+        <p>
+          <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+        </p>
+        <p>
+          <span style="font-size: x-large;">References</span>
+        </p>
+        <ol>
+          <li>
+            <span style="font-size: medium;">Proshin, A. P., and Solodyannikov, Y. V. (2006). Mathematical modeling of blood circulation system and its practical application. Autom. Remote Control 67, 329-341.</span>
+          </li>
+          <li>
+            <span style="font-size: medium;">Leighton, R. F., Weissler, A. M., Weinstein, P. B., and Wooley, C. F. (1971). Right and left ventricular systolic time intervals. Effects of heart rate, respiration and atrial pacing. Am. J. Cardiol. 27, 66-72.</span>
+          </li>
+          <li>
+            <span style="font-size: medium;">Hirschfeld, S., Meyer, R., Schwartz, D. C., Korfhagen, J., and Kaplan, S. (1975). Measurement of right and left ventricular systolic time intervals by echocardiography. Circulation 51, 304-309.</span>
+          </li>
+          <li> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+          </li>
+        </ol>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfParameters>
+      <parameter constant="false" id="Systole" name="Systole" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total actual systole indicator</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Systole_L" name="Systole_L" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Actual left ventricular systole indicator</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Systole_R" name="Systole_R" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Actual right ventricular systole indicator</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation_67" variable="Systole">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <piecewise>
+            <piece>
+              <cn>0</cn>
+              <apply>
+                <and/>
+                <apply>
+                  <eq/>
+                  <ci>Systole_L</ci>
+                  <cn>0</cn>
+                </apply>
+                <apply>
+                  <eq/>
+                  <ci>Systole_R</ci>
+                  <cn>0</cn>
+                </apply>
+              </apply>
+            </piece>
+            <otherwise>
+              <cn>1</cn>
+            </otherwise>
+          </piecewise>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="Systole_L_port" comp:idRef="Systole_L"/>
+      <comp:port comp:id="Systole_R_port" comp:idRef="Systole_R"/>
+      <comp:port comp:id="Systole_port" comp:idRef="Systole"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Systemic_veins" name="Systemic veins" timeUnits="second">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Systemic veins module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">Describes systemic veins reservoir characterized by the pressure <i>P<sub>VL</sub>
+              </i>, volume <i>V<sub>VL</sub>
+              </i>, unstressed volume <i>w<sub>VL</sub>
+              </i>, and elastance <i>G<sub>VL</sub>
+              </i>.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+            </span>
+          </li>
+        </ol>
+        <p>
+          <span style="font-family: Arial;"> </span>
+        </p>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfFunctionDefinitions>
+      <functionDefinition id="mass_elasticity">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>e</ci>
+            </bvar>
+            <bvar>
+              <ci>m</ci>
+            </bvar>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <cn>29.97</cn>
+                <apply>
+                  <power/>
+                  <ci>m</ci>
+                  <cn>0.75</cn>
+                </apply>
+              </apply>
+              <ci>e</ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+    </listOfFunctionDefinitions>
+    <listOfUnitDefinitions>
+      <unitDefinition id="mmHg_per_mL" name="mmHg/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_mmHg" name="mL/mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_s" name="1/s">
+        <listOfUnits>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg" name="mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL" name="mL">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="true" id="A_11" name="A_11" units="mL_per_mmHg" value="0.0325">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic and pulmonary venous tone</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="G_VL" name="G_VL" units="mmHg_per_mL" value="0.06664999443110896">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic venous elastance</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="G_VL0" name="G_VL0" units="mmHg_per_mL" value="0.0112">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Basic elasticity of systemic veins</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="H" name="H" units="per_s" value="1.3113587289620692">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Neurohumoral factor</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="P_0" name="P_0" units="mmHg" value="2.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Baroreceptor sensitivity threshold</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_VL" name="P_VL" units="mmHg" value="5.303920650984775">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic venous pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="RA_PULSE" name="RA_PULSE" units="mmHg" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Right atrial pulse-wave</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V" name="V" units="mL" value="4853.965771819141">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_AL" name="V_AL" units="mL" value="612.5805829950823">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic arterial blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_AR" name="V_AR" units="mL" value="157.62864580281968">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Pulmonary arterial blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_HL" name="V_HL" units="mL" value="88.78402724619599">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_HR" name="V_HR" units="mL" value="83.06485282843046">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Right ventricular blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_VL" name="V_VL" units="mL" value="3493.466412759187">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic venous blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_VR" name="V_VR" units="mL" value="418.44125018742596">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Pulmonary venous blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="m" name="m" units="kilogram" value="70.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Body weight</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="w_VL" name="w_VL" units="mL" value="3443.8952060518886">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Unstressed volume of systemic veins</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation_21" variable="G_VL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>mass_elasticity</ci>
+            <apply>
+              <plus/>
+              <ci>G_VL0</ci>
+              <apply>
+                <times/>
+                <ci>A_11</ci>
+                <ci>H</ci>
+              </apply>
+            </apply>
+            <ci>m</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_3" variable="P_VL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <plus/>
+              <ci>P_0</ci>
+              <ci>RA_PULSE</ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci>G_VL</ci>
+              <apply>
+                <minus/>
+                <ci>V_VL</ci>
+                <ci>w_VL</ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_80" variable="V_VL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <ci>V</ci>
+                    <ci>V_AL</ci>
+                  </apply>
+                  <ci>V_AR</ci>
+                </apply>
+                <ci>V_HL</ci>
+              </apply>
+              <ci>V_HR</ci>
+            </apply>
+            <ci>V_VR</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="H_port" comp:idRef="H"/>
+      <comp:port comp:id="P_VL_port" comp:idRef="P_VL"/>
+      <comp:port comp:id="RA_PULSE_port" comp:idRef="RA_PULSE"/>
+      <comp:port comp:id="V_AL_port" comp:idRef="V_AL"/>
+      <comp:port comp:id="V_AR_port" comp:idRef="V_AR"/>
+      <comp:port comp:id="V_HL_port" comp:idRef="V_HL"/>
+      <comp:port comp:id="V_HR_port" comp:idRef="V_HR"/>
+      <comp:port comp:id="V_VR_port" comp:idRef="V_VR"/>
+      <comp:port comp:id="V_port" comp:idRef="V"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

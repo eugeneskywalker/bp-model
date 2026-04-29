@@ -1,0 +1,83 @@
+===== PK/PD Unit Test Suite =====
+Date: 2026-04-20
+Project: C:\Projects\bp-model
+
+[TEST] hill_functions
+  hill_inhibition(C=0)          = 1.000000  expected 1.0       PASS
+  hill_inhibition(C=EC50, E=1)  = 0.500000  expected 0.5       PASS
+  hill_inhibition(C=EC50,E=.9)  = 0.550000  expected 0.55      PASS
+  hill_inhibition(C>>EC50,E=.9) = 0.100450  expected ~0.1      FAIL
+  hill_activation(C=0)          = 1.000000  expected 1.0       PASS
+  hill_activation(C=EC50,E=.3)  = 1.150000  expected 1.15      PASS
+  hill_inhibition(n=2, C=EC50)  = 0.550000  expected 0.55      PASS
+  RESULT: FAIL  (6/7)
+
+[TEST] enalapril_pk_solo (10 mg PO single dose, 48 h)
+  Cmax (enalaprilat):  45.76 ng/mL  (expected 50-70)
+  Tmax (enalaprilat):   5.20 h      (expected 3-4)
+  t1/2 (terminal)   :  11.00 h    (expected ~11)
+  Tmax in [2.5, 5.0]     : FAIL
+  t1/2 in [9, 13]        : PASS
+  Cmax in [30, 90] (soft): PASS
+  Plot: C:\Projects\bp-model\results\test_pk_enalapril.png
+  RESULT: FAIL
+
+[TEST] azilsartan_pk_solo (40 mg PO single dose, 48 h)
+  Cmax plasma       : 1296.05 ng/mL  (expected 250-450)
+  Tmax plasma       :    2.30 h      (expected 1.5-3)
+  t1/2 plasma       :   11.00 h    (expected ~11)
+  Cmax effect comp. :  984.91 ng/mL  (should be < Cmax plasma)
+  Tmax effect comp. :    7.40 h      (should be > Tmax plasma)
+  Tmax_plasma in [1, 4]     : PASS
+  t1/2 in [9, 13]           : PASS
+  Tmax(eff) > Tmax(plasma)  : PASS
+  Cmax(eff) < Cmax(plasma)  : PASS
+  Plot: C:\Projects\bp-model\results\test_pk_azilsartan.png
+  RESULT: PASS
+
+[TEST] amlodipine_pk_solo (5 mg PO q24h x 14 days)
+  Cmax single dose (day 1):   2.06 ng/mL (expected 3-5)
+  Tmax single dose (day 1):  11.50 h      (expected 6-12)
+  Cmax steady-state (d14) :   6.56 ng/mL (expected ~6)
+  Cmin steady-state (d14) :   5.22 ng/mL (peak/trough ratio ~1.5)
+  peak/trough ratio (d14) :   1.26
+  Tmax_1 in [4, 14]            : PASS
+  Cmax_ss > Cmax_1 (accumulate): PASS
+  Cmax_1 in [1, 8] (soft)      : PASS
+  Cmax_ss in [3, 10] (soft)    : PASS
+  Plot: C:\Projects\bp-model\results\test_pk_amlodipine_14d.png
+  RESULT: PASS
+
+[TEST] simulator_no_drug (24 h, regression against baseline)
+  MAP at t=0 (loaded model): 90.0275 mmHg
+  MAP at t=24h            : 90.0274 mmHg (expected ~90.03)
+  mean MAP over 24 h      : 90.0275 mmHg
+  |MAP_final - 90.03|     : 0.0026 mmHg
+  simulate elapsed         : 643.7 s
+  |dMAP| < 0.01 (tight)   : PASS
+  |dMAP| < 0.5  (loose)   : PASS
+  RESULT: PASS  (tight=PASS)
+
+[TEST] simulator_enalapril_single_dose (10 mg at t=0, 48 h)
+  C_enalaprilat Cmax        :  45.76 ng/mL at t=5.25 h
+  c_ACE baseline            : 0.9017 per_min
+  c_ACE min (peak inhib)    : 0.1701 per_min
+  c_ACE expected at Cmax    : 0.1701 per_min
+  fractional c_ACE drop     : 81.1%
+  MAP start / min / end     : 90.03 / 69.82 / 83.52 mmHg
+  peak dMAP                 : 20.21 mmHg
+  simulate elapsed           : 1209.6 s
+  c_ACE dropped > 50%       : PASS
+  c_ACE matches Hill formula: PASS
+  MAP shows decrease        : PASS
+  RESULT: PASS
+
+===== Summary =====
+  FAIL  test_hill_functions
+  FAIL  test_enalapril_pk_solo
+  PASS  test_azilsartan_pk_solo
+  PASS  test_amlodipine_pk_solo
+  PASS  test_simulator_no_drug
+  PASS  test_simulator_enalapril_single_dose
+
+4/6 tests passed

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Body_fluids" name="Body fluids" timeUnits="min">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-size: x-large;">Body fluids module</span>
+        </h1>
+        <p>
+          <span style="font-size: medium;">The module responsible for the calculation of total body water, total blood volume, and extracellular fluid volume.</span>
+        </p>
+        <p>
+          <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+        </p>
+        <p style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <span style="font-size: x-large;">References</span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+          </li>
+        </ol>
+        <p> </p>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfUnitDefinitions>
+      <unitDefinition id="min" name="min">
+        <listOfUnits>
+          <unit exponent="1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="pg_per_mL" name="pg/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="gram" multiplier="1.0" scale="-12"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="L_per_min" name="L/min">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL" name="mL">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="false" id="C_adh" name="C_adh" units="pg_per_mL" value="3.2745976201969356">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma concentration of antidiuretic hormone (vasopressin)</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="C_adh_norm" name="C_adh_norm" units="pg_per_mL" value="4.7">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Normal plasma level of antidiuretic hormone (vasopressin)</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_u" name="Fi_u" units="L_per_min" value="0.0014805542732066052">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Urine flow rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_win" name="Fi_win" units="L_per_min" value="0.0014806100473709575">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Water intake</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="Fi_win_norm" name="Fi_win_norm" units="L_per_min" value="0.0019">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Normal value of water intake</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="TBW" name="TBW" units="litre" value="37.70372889523893">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total body water</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V" name="V" units="mL" value="4853.965771819141">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_ecf" name="V_ecf" units="litre" value="16.650379691238406">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Extracellular fluid volume</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation_31" variable="Fi_win">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>Fi_win_norm</ci>
+            <apply>
+              <plus/>
+              <cn>0.25</cn>
+              <apply>
+                <divide/>
+                <cn>1.5</cn>
+                <apply>
+                  <plus/>
+                  <cn>1</cn>
+                  <apply>
+                    <exp/>
+                    <apply>
+                      <minus/>
+                      <cn>2</cn>
+                      <apply>
+                        <divide/>
+                        <apply>
+                          <times/>
+                          <cn>2</cn>
+                          <ci>C_adh</ci>
+                        </apply>
+                        <ci>C_adh_norm</ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_47" variable="TBW">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>Fi_win</ci>
+            <ci>Fi_u</ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule metaid="math_equation_63" variable="V">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn>111.5</cn>
+              <ci>TBW</ci>
+            </apply>
+            <cn>650</cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_74" variable="V_ecf">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn>0.37</cn>
+              <ci>TBW</ci>
+            </apply>
+            <cn>2.7</cn>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="C_adh_port" comp:idRef="C_adh"/>
+      <comp:port comp:id="Fi_u_port" comp:idRef="Fi_u"/>
+      <comp:port comp:id="TBW_port" comp:idRef="TBW"/>
+      <comp:port comp:id="V_port" comp:idRef="V"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

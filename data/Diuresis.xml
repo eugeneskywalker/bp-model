@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Diuresis" name="Diuresis">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Diuresis module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">Calculates urine outflow.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span> </span>
+          </li>
+        </ol>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfUnitDefinitions>
+      <unitDefinition id="min" name="min">
+        <listOfUnits>
+          <unit exponent="1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="pg_per_mL" name="pg/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="gram" multiplier="1.0" scale="-12"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="L_per_min" name="L/min">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="false" id="C_adh" name="C_adh" units="pg_per_mL" value="3.2745976201969356">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Plasma concentration of antidiuretic hormone (vasopressin)</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_t_wreab" name="Fi_t_wreab" units="L_per_min" value="0.10876810198579046">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Tubular water reabsorption rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Fi_u" name="Fi_u" units="L_per_min" value="0.0014805542732066052">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Urine flow rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="GFR" name="GFR" units="L_per_min" value="0.11024865625899706">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Glomerular filtration rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="eta_pt_sodreab" name="eta_pt_sodreab" units="dimensionless" value="0.8776234868327744">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Fractional sodium reabsorption in the proximal tubule and the loop of Henle</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="mu_adh" name="mu_adh" units="dimensionless" value="0.8902630330598462">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Effect of vasopressin concentration on tubular water reabsorption rate</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule metaid="math_equation_49" variable="Fi_u">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>GFR</ci>
+            <ci>Fi_t_wreab</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <comp:listOfPorts>
+      <comp:port comp:id="C_adh_port" comp:idRef="C_adh"/>
+      <comp:port comp:id="Fi_u_port" comp:idRef="Fi_u"/>
+      <comp:port comp:id="GFR_port" comp:idRef="GFR"/>
+      <comp:port comp:id="eta_pt_sodreab_port" comp:idRef="eta_pt_sodreab"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>

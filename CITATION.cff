@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "bp-model: PK/PD modeling of antihypertensive drugs on the Kutumova 2021 cardiovascular SBML model"
+version: "0.1.0"
+date-released: "2026-04-29"
+license: MIT
+authors:
+  - family-names: "eugeneskywalker"
+repository-code: "https://github.com/eugeneskywalker/bp-model"
+abstract: >
+  A Python framework coupling a pharmacokinetic (PK) ODE solver (scipy LSODA)
+  with the Kutumova 2021 human cardiovascular SBML model (BioModels
+  MODEL2202160001) via a Hill-equation pharmacodynamic (PD) overlay.
+  Implements enalapril (ACE inhibitor), azilsartan (ARB), and amlodipine
+  (CCB) with literature-sourced and calibrated PK/PD parameters.
+  Enalapril EC50 calibrated to reproduce clinical ΔMAPss = -9.1 mmHg
+  (10 mg q24h, 7-day simulation; target band [-10, -6] mmHg).
+keywords:
+  - cardiovascular modeling
+  - pharmacokinetics
+  - pharmacodynamics
+  - antihypertensives
+  - SBML
+  - systems biology
+  - enalapril
+  - azilsartan
+  - amlodipine
+references:
+  - type: article
+    authors:
+      - family-names: Kutumova
+        given-names: Elena O.
+      - family-names: Kiselev
+        given-names: Ilya N.
+      - family-names: Sharipov
+        given-names: Ruslan N.
+      - family-names: Lifshits
+        given-names: Gennady I.
+      - family-names: Kolpakov
+        given-names: Fedor A.
+    title: "A modular model of the human cardiovascular system"
+    journal: "Frontiers in Physiology"
+    year: 2022
+    volume: 13
+    doi: "10.3389/fphys.2022.884655"

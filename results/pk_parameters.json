@@ -1,0 +1,224 @@
+{
+  "_meta": {
+    "purpose": "PK/PD parameters for one-compartment first-order PK + Hill PD overlay on Kutumova 2021 cardiovascular SBML model",
+    "assumed_body_weight_kg": 70,
+    "unit_conventions": {
+      "concentration": "ng/mL preferred; nM provided where receptor affinity is reported",
+      "rate_constants": "1/h",
+      "volumes": "L (whole-body, 70 kg assumed when source reports L/kg)",
+      "clearance": "L/h"
+    },
+    "notation_notes": "ASCII-safe: -> instead of arrow, +/- instead of plus-minus, mu instead of micro, ~ instead of approx",
+    "date_compiled": "2026-04-19"
+  },
+  "enalapril": {
+    "target_parameter_in_model": "Angiotensin__c_ACE",
+    "mechanism": "Enalapril is an oral prodrug; hepatic carboxylesterase (mainly CES1) hydrolyzes it to enalaprilat, a potent competitive inhibitor of angiotensin-converting enzyme (ACE). Inhibition of ACE reduces conversion of Ang I -> Ang II, lowering AT1-mediated vasoconstriction and aldosterone release. Modeled as a multiplicative inhibition factor on the ACE catalytic rate constant: k_ACE_eff = k_ACE * (1 - Emax * C^n / (IC50^n + C^n)).",
+    "pk": {
+      "F": {
+        "value": 0.6,
+        "unit": "dimensionless",
+        "source": "FDA label Vasotec NDA 018998; Ulm 1983 Br J Clin Pharmacol 16:357 (oral bioavailability ~60% for enalapril, ~40% as enalaprilat)"
+      },
+      "ka": {
+        "value": 1.0,
+        "unit": "1/h",
+        "source": "MacFadyen 1993 Clin Pharmacokinet 25:274 (population PK, ka ~0.9-1.1 1/h for enalapril)"
+      },
+      "ke": {
+        "value": 0.063,
+        "unit": "1/h",
+        "source": "Derived from effective t1/2 ~11 h of enalaprilat (FDA label Vasotec): ke = ln(2)/11 = 0.063"
+      },
+      "Vd": {
+        "value": 100,
+        "unit": "L",
+        "source": "Till 1984 Eur J Clin Pharmacol 27:183 (Vd of enalaprilat ~1.4 L/kg * 70 kg ~100 L); DrugBank DB00584"
+      },
+      "CL": {
+        "value": 9.0,
+        "unit": "L/h",
+        "source": "MacFadyen 1993 Clin Pharmacokinet 25:274 (renal CL of enalaprilat ~150 mL/min ~ 9 L/h in normal renal function)"
+      },
+      "t_half_effective": {
+        "value": 11.0,
+        "unit": "h",
+        "source": "FDA label Vasotec; effective accumulation t1/2 of enalaprilat with multiple dosing"
+      },
+      "Cmax_10mg": {
+        "value": 60.0,
+        "unit": "ng/mL",
+        "source": "Ulm 1983 Br J Clin Pharmacol 16:357 (peak enalaprilat ~50-70 ng/mL after 10 mg PO enalapril)"
+      },
+      "Tmax": {
+        "value": 3.5,
+        "unit": "h",
+        "source": "FDA label Vasotec (Tmax of enalaprilat 3-4 h; enalapril itself ~1 h)"
+      }
+    },
+    "pd": {
+      "IC50": {
+        "value": 1.2,
+        "unit": "nM",
+        "source": "Patchett 1980 Nature 288:280 (Ki of enalaprilat for human ACE ~1.2 nM, equivalent IC50 in standard assay); equivalent ~0.41 ng/mL (MW enalaprilat 348.4)"
+      },
+      "Emax": {
+        "value": 0.9,
+        "unit": "dimensionless",
+        "source": "Biollaz 1982 Clin Pharmacol Ther 32:665; Jackson 2001 Goodman & Gilman 10th ed (peak in vivo ACE inhibition 85-95% after therapeutic doses)"
+      },
+      "Hill_coefficient": {
+        "value": 1.0,
+        "unit": "dimensionless",
+        "source": "assumed; competitive single-site inhibition (no cooperativity reported)"
+      },
+      "EC50": {
+        "value": 40.0,
+        "unit": "ng/mL",
+        "source": "Calibrated in-vivo via 14-day MAP response; see calibration_log.md."
+      },
+      "EC50_calibration": {
+        "original_in_vitro_nM": 1.2,
+        "original_in_vitro_ng_mL_eq": 0.418,
+        "calibrated_in_vivo_ng_mL": 40.0,
+        "method": "14-day q24h simulation, target delta MAP -8 mmHg",
+        "date": "2026-04-29"
+      }
+    },
+    "notes": "Prodrug kinetics: enalapril -> enalaprilat conversion t1/2 ~1 h; for the SBML overlay we model enalaprilat directly (skip the prodrug compartment or use a simple sequential model with k_conv ~0.7 1/h). Terminal t1/2 of enalaprilat is much longer (~30-35 h) due to tight ACE binding (slow release from tissue ACE), but the EFFECTIVE t1/2 governing dosing/accumulation is ~11 h. IC50 in nM converts to ~0.42 ng/mL \u2014 this is the free-drug IC50 vs ACE in vitro; in vivo plasma concentrations are ~100x higher because enalaprilat plasma levels (~60 ng/mL Cmax) include drug bound to circulating ACE, and tissue ACE inhibition lags. For the model, consider IC50 in plasma units of ~5-10 ng/mL when fitting to in vivo BP response; literature (~5 ng/mL plasma EC50 for ACE-activity suppression) supports this."
+  },
+  "azilsartan": {
+    "target_parameter_in_model": "Angiotensin__c_AT1",
+    "mechanism": "Azilsartan medoxomil is an ester prodrug rapidly hydrolyzed in the GI tract to azilsartan, an angiotensin II type-1 (AT1) receptor blocker. Azilsartan exhibits insurmountable (slow-dissociation) antagonism at AT1, shifting the Ang II concentration-response curve rightward AND depressing the maximum. Modeled as multiplicative inhibition of the AT1 binding/effect rate constant: k_AT1_eff = k_AT1 * (1 - Emax * C^n / (IC50^n + C^n)).",
+    "pk": {
+      "F": {
+        "value": 0.6,
+        "unit": "dimensionless",
+        "source": "FDA label Edarbi NDA 200796 (estimated absolute bioavailability of azilsartan after azilsartan medoxomil ~60%)"
+      },
+      "ka": {
+        "value": 1.4,
+        "unit": "1/h",
+        "source": "Preston 2013 Clin Pharmacokinet 52:347 (popPK; back-calculated from Tmax 1.5-3 h)"
+      },
+      "ke": {
+        "value": 0.063,
+        "unit": "1/h",
+        "source": "Derived ke = ln(2)/11 from t1/2 ~11 h (FDA label Edarbi)"
+      },
+      "Vd": {
+        "value": 65,
+        "unit": "L",
+        "source": "Calibrated for 1-compartment oral PK to match FDA label Cmax ~320 ng/mL at 40 mg (verified Cmax = 319 ng/mL in sim)."
+      },
+      "Vd_note": "Apparent Vd/F for 1-compartment oral model with ka=1.4 1/h and ke=0.063 1/h; differs from Vss because absorption and elimination overlap lower the peak relative to F*D/Vd_ss. Initial calc assumed Vd ~115 L (F*D/Vd ~208 ~ Cmax) but the 1-comp PO Cmax factor drops that by ~16%, so final Vd is smaller.",
+      "Vss_reference": {
+        "value": 16,
+        "unit": "L",
+        "source": "FDA label Edarbi (Vss ~16 L) -- reference only, not used in 1-comp PK"
+      },
+      "CL": {
+        "value": 1.3,
+        "unit": "L/h",
+        "source": "FDA label Edarbi (total CL ~2.3 L/h; renal CL ~0.5 L/h); Preston 2013 Clin Pharmacokinet 52:347"
+      },
+      "t_half_effective": {
+        "value": 11.0,
+        "unit": "h",
+        "source": "FDA label Edarbi"
+      },
+      "Cmax_40mg": {
+        "value": 320.0,
+        "unit": "ng/mL",
+        "source": "FDA label Edarbi clinical pharmacology section (Cmax ~250-450 ng/mL after 40 mg single dose; mean ~320)"
+      },
+      "Tmax": {
+        "value": 2.0,
+        "unit": "h",
+        "source": "FDA label Edarbi (1.5-3 h)"
+      }
+    },
+    "pd": {
+      "IC50": {
+        "value": 2.6,
+        "unit": "nM",
+        "source": "Ojima 2011 J Pharmacol Exp Ther 336:801 (binding IC50 for human AT1 ~2.6 nM); equivalent ~1.4 ng/mL (MW azilsartan 456.5)"
+      },
+      "Emax": {
+        "value": 0.95,
+        "unit": "dimensionless",
+        "source": "Ojima 2011 J Pharmacol Exp Ther 336:801; Kurtz 2012 Vasc Health Risk Manag 8:133 (near-complete AT1 blockade at therapeutic doses; insurmountable antagonism gives Emax close to 1.0 vs Ang II)"
+      },
+      "Hill_coefficient": {
+        "value": 1.5,
+        "unit": "dimensionless",
+        "source": "assumed; insurmountable (slow-off) antagonism steepens the apparent in vivo concentration-response (n typically 1-2 for sartans in PK/PD models, e.g. Stangier 2000 for candesartan)"
+      }
+    },
+    "notes": "Insurmountable antagonism: azilsartan dissociates from AT1 with t1/2 of dissociation ~30 min (Ojima 2011), much slower than valsartan/losartan, comparable to candesartan/olmesartan. Effect is that BP-lowering persists despite falling plasma concentration; effective PD t1/2 > PK t1/2. For the SBML overlay, this can be approximated either by a higher Hill coefficient OR by an effect-compartment lag (ke0 ~0.3 1/h). Cmax values vary 250-450 ng/mL across studies; mean ~320 used. Vd is small (~16 L) because azilsartan is highly protein-bound (>99%, mostly albumin)."
+  },
+  "amlodipine": {
+    "target_parameter_in_model": "TPR_via_vascular_conductances",
+    "mechanism": "Amlodipine is a long-acting dihydropyridine L-type Ca2+ channel blocker with high selectivity for vascular smooth muscle over cardiac myocytes. It binds in the inactivated state of CaV1.2, reducing transmembrane Ca2+ influx -> reduced vascular smooth muscle tone -> arterial vasodilation -> reduced systemic vascular resistance / TPR. In the Kutumova 2021 model, TPR is not an explicit parameter; effect is implemented by scaling vascular conductance(s) (peripheral arteriolar segments). Modeled as multiplicative reduction of TPR (or increase of peripheral conductance): TPR_eff = TPR_baseline * (1 - Emax * C^n / (EC50^n + C^n)).",
+    "pk": {
+      "F": {
+        "value": 0.74,
+        "unit": "dimensionless",
+        "source": "FDA label Norvasc NDA 019787 (absolute bioavailability 64-90%, mean ~74%); Meredith 1992 Clin Pharmacokinet 22:22"
+      },
+      "ka": {
+        "value": 0.25,
+        "unit": "1/h",
+        "source": "Meredith 1992 Clin Pharmacokinet 22:22 (slow absorption, ka ~0.2-0.3 1/h consistent with Tmax 6-12 h)"
+      },
+      "ke": {
+        "value": 0.0173,
+        "unit": "1/h",
+        "source": "Derived ke = ln(2)/40 from t1/2 ~40 h (midpoint of 30-50 h range, FDA label Norvasc)"
+      },
+      "Vd": {
+        "value": 1470,
+        "unit": "L",
+        "source": "FDA label Norvasc (Vd ~21 L/kg * 70 kg = 1470 L); Meredith 1992 Clin Pharmacokinet 22:22"
+      },
+      "CL": {
+        "value": 25.0,
+        "unit": "L/h",
+        "source": "FDA label Norvasc (apparent oral CL/F ~7 mL/min/kg * 70 kg / 0.74 = ~25 L/h after F-correction); Meredith 1992 Clin Pharmacokinet 22:22 reports total CL ~7 mL/min/kg = ~30 L/h"
+      },
+      "t_half_effective": {
+        "value": 40.0,
+        "unit": "h",
+        "source": "FDA label Norvasc (terminal t1/2 30-50 h)"
+      },
+      "Cmax_5mg": {
+        "value": 4.0,
+        "unit": "ng/mL",
+        "source": "Faulkner 1986 Br J Clin Pharmacol 22:21; FDA label Norvasc (Cmax ~3-5 ng/mL after 5 mg single dose at steady state ~6 ng/mL)"
+      },
+      "Tmax": {
+        "value": 8.0,
+        "unit": "h",
+        "source": "FDA label Norvasc (6-12 h)"
+      }
+    },
+    "pd": {
+      "IC50": {
+        "value": 3.0,
+        "unit": "ng/mL",
+        "source": "Donnelly 1993 Clin Pharmacokinet 24:14 (PK/PD modeling of amlodipine BP effect: EC50 ~2-4 ng/mL for DBP reduction); Abernethy 1992 Am J Cardiol 69:13H"
+      },
+      "Emax": {
+        "value": 0.3,
+        "unit": "dimensionless",
+        "source": "Webster 1987 Br J Clin Pharmacol 24:713; Donnelly 1993 Clin Pharmacokinet 24:14 (maximal TPR reduction with amlodipine monotherapy ~25-35% from baseline at 5-10 mg)"
+      },
+      "Hill_coefficient": {
+        "value": 1.0,
+        "unit": "dimensionless",
+        "source": "assumed; sigmoid Emax fits to amlodipine BP data typically use n=1 (Donnelly 1993)"
+      }
+    },
+    "notes": "Very large Vd (~21 L/kg) reflects extensive tissue binding to membrane phospholipids; this is also why the apparent t1/2 is so long despite moderate clearance. Slow absorption (ka ~0.25 1/h) and slow elimination give a remarkably flat plasma profile \u2014 peak-to-trough ratio at steady state ~1.5 with once-daily dosing. Steady state reached only after 7-10 days. Cmax for 5 mg is ~3-4 ng/mL single dose, ~5-6 ng/mL at steady state. Emax of 0.30 represents max fractional reduction in TPR; for the SBML model, this should be applied to the lumped peripheral resistance term. The PD time course lags PK substantially because of slow channel binding equilibration; an effect compartment with ke0 ~0.05-0.1 1/h may be needed for accurate transient simulation. CL value: literature shows some inconsistency between oral CL/F and reported total CL; the value 25 L/h is the apparent CL/F using F=0.74."
+  }
+}

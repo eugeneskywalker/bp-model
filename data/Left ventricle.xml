@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:comp="http://www.sbml.org/sbml/level3/version1/comp/version1" comp:required="true" level="3" version="2">
+  <model id="Left_ventricle" name="Left ventricle" timeUnits="second">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+        <h1>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">Left ventricle module</span>
+          </span>
+        </h1>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">The module of the left ventricular compartment characterized by the pressure <i>P<sub>HL</sub>
+              </i>, volume <i>V<sub>HL</sub>
+              </i>, unstressed volume <i>w<sub>HL</sub>
+              </i>, elastance <i>G<sub>HL</sub>
+              </i>, blood inflow <i>F<sub>VRHL</sub>
+              </i>, and blood outflow <i>F<sub>HLAL</sub>
+              </i>.</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: medium;">It is a part of modular model described in (Kutumova et al., 2021).</span>
+          </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;">
+            <span style="font-size: x-large;">
+              <span style="color: rgb(34, 34, 34);">References</span>
+            </span>
+          </span>
+        </p>
+        <ol style="color: rgb(34, 34, 34); font-family: tahoma, helvetica, arial, sans-serif; font-size: 13.3333px;">
+          <li>
+            <span style="font-family: Arial;"> <span style="font-size: medium;">Kutumova E., Kiselev I., Sharipov R., Lifshits G., Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Frontiers in Physiology. 12. 2021. 1987. doi:10.3389/fphys.2021.746300.</span>
+            </span>
+          </li>
+        </ol>
+        <p>
+          <span style="font-family: Arial;"> </span>
+        </p>
+        <p>
+          <span style="font-family: Arial;"> </span>
+        </p>
+      </body>
+    </notes>
+    <annotation>
+      <rdf:RDF xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#">
+        <dc:creator>
+          <rdf:Bag>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kiselev</vCard:Family>
+                <vCard:Given>Ilya</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>axec@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kutumova</vCard:Family>
+                <vCard:Given>Elena</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>elena.kutumova@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+            <rdf:li rdf:parseType="rdf:resource">
+              <vCard:N rdf:parseType="rdf:resource">
+                <vCard:Family>Kolpakov</vCard:Family>
+                <vCard:Given>Fedor</vCard:Given>
+              </vCard:N>
+              <vCard:EMAIL>fedor@biosoft.ru</vCard:EMAIL>
+              <vCard:ORG>
+                <vCard:Orgname>Sirius University of Science and Technology; Federal Research Center for Information and Computational Technologies; Biosoft.Ru, Ltd.</vCard:Orgname>
+              </vCard:ORG>
+            </rdf:li>
+          </rdf:Bag>
+        </dc:creator>
+        <dcterms:created>
+          <dcterms:W3CDTF>2022-01-19</dcterms:W3CDTF>
+        </dcterms:created>
+      </rdf:RDF>
+    </annotation>
+    <listOfFunctionDefinitions>
+      <functionDefinition id="atrium_pulse">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>T</ci>
+            </bvar>
+            <bvar>
+              <ci>TS</ci>
+            </bvar>
+            <bvar>
+              <ci>P_AL</ci>
+            </bvar>
+            <bvar>
+              <ci>t</ci>
+            </bvar>
+            <piecewise>
+              <piece>
+                <cn>0</cn>
+                <apply>
+                  <leq/>
+                  <ci>t</ci>
+                  <apply>
+                    <minus/>
+                    <ci>T</ci>
+                    <apply>
+                      <times/>
+                      <cn>0.2</cn>
+                      <apply>
+                        <minus/>
+                        <ci>T</ci>
+                        <ci>TS</ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </piece>
+              <otherwise>
+                <apply>
+                  <times/>
+                  <apply>
+                    <times/>
+                    <cn>0.1</cn>
+                    <ci>P_AL</ci>
+                  </apply>
+                  <apply>
+                    <root/>
+                    <apply>
+                      <abs/>
+                      <apply>
+                        <minus/>
+                        <ci>T</ci>
+                        <ci>t</ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </otherwise>
+            </piecewise>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="mass_elasticity">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>e</ci>
+            </bvar>
+            <bvar>
+              <ci>m</ci>
+            </bvar>
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <cn>29.97</cn>
+                <apply>
+                  <power/>
+                  <ci>m</ci>
+                  <cn>0.75</cn>
+                </apply>
+              </apply>
+              <ci>e</ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="mass_conductivity">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>c</ci>
+            </bvar>
+            <bvar>
+              <ci>m</ci>
+            </bvar>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <cn>0.042</cn>
+                <apply>
+                  <power/>
+                  <ci>m</ci>
+                  <cn>0.75</cn>
+                </apply>
+              </apply>
+              <ci>c</ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="valve">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>P_in</ci>
+            </bvar>
+            <bvar>
+              <ci>P_out</ci>
+            </bvar>
+            <bvar>
+              <ci>R_factor</ci>
+            </bvar>
+            <bvar>
+              <ci>YY</ci>
+            </bvar>
+            <piecewise>
+              <piece>
+                <apply>
+                  <times/>
+                  <ci>YY</ci>
+                  <apply>
+                    <minus/>
+                    <ci>P_in</ci>
+                    <ci>P_out</ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <geq/>
+                  <ci>P_in</ci>
+                  <ci>P_out</ci>
+                </apply>
+              </piece>
+              <otherwise>
+                <apply>
+                  <times/>
+                  <apply>
+                    <times/>
+                    <ci>R_factor</ci>
+                    <ci>YY</ci>
+                  </apply>
+                  <apply>
+                    <minus/>
+                    <ci>P_in</ci>
+                    <ci>P_out</ci>
+                  </apply>
+                </apply>
+              </otherwise>
+            </piecewise>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="sigm">
+        <annotation>
+          <distribution xmlns="http://sbml.org/annotations/distribution" defnition=""/>
+        </annotation>
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci>x</ci>
+            </bvar>
+            <apply>
+              <divide/>
+              <cn>1</cn>
+              <apply>
+                <plus/>
+                <cn>1</cn>
+                <apply>
+                  <exp/>
+                  <apply>
+                    <minus/>
+                    <ci>x</ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+    </listOfFunctionDefinitions>
+    <listOfUnitDefinitions>
+      <unitDefinition id="mmHg_per_mL" name="mmHg/mL">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s_per_mmHg_to_second_power" name="mL/s/mmHg^2">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-2" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_s" name="1/s">
+        <listOfUnits>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="L_per_min" name="L/min">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg_min_per_L" name="mmHg∙min/L">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+          <unit exponent="1" kind="second" multiplier="60.0" scale="0"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mmHg" name="mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s_per_mmHg" name="mL/s/mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="percent" name="percent">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="100.0" scale="-3"/>
+          <unit exponent="-1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL_per_s" name="mL/s">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+          <unit exponent="-1" kind="second" multiplier="1.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="s_per_mmHg" name="s/mmHg">
+        <listOfUnits>
+          <unit exponent="1" kind="second" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="pascal" multiplier="133.322" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mL" name="mL">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1.0" scale="-3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="beats_per_min" name="beats/min">
+        <listOfUnits>
+          <unit exponent="1" kind="item" multiplier="1.0" scale="0"/>
+          <unit exponent="-1" kind="second" multiplier="60.0" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfParameters>
+      <parameter constant="true" id="A_16" name="A_16" units="mL_per_s_per_mmHg_to_second_power" value="3.3"/>
+      <parameter constant="true" id="A_5" name="A_5" units="s_per_mmHg" value="22.0"/>
+      <parameter constant="false" id="CO" name="CO" units="L_per_min" value="4.95034878145848">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Cardiac output</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Cycle_Length" name="Cycle_Length" units="second" value="0.7578427796975813">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Cardiac cycle length (RR-interval)</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Cycle_Time" name="Cycle_Time" units="second" value="0.5673356596183584">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Time of the current cardiac cycle</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="DTS_L" name="DTS_L" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular systolic mismatch</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="EF" name="EF" units="percent" value="62.21672697385002">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Ejection fraction</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="FS_threshold" name="FS_threshold" units="mL" value="20.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Frank-Starling law action threshold</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_HLAL" name="F_HLAL" units="mL_per_s" value="-0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood flow through the aortic valve</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_HLAL_p" name="F_HLAL_p" units="mL_per_s" value="405.5433473883386">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Peak value of F_HLAL</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_VRHL" name="F_VRHL" units="mL_per_s" value="34.954579776132306">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Blood flow through the mitral valve</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_VRHL_ap" name="F_VRHL_ap" units="mL_per_s" value="286.819758076907">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Active peak of F_VRHL</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="F_VRHL_ep" name="F_VRHL_ep" units="mL_per_s" value="673.2093662771865">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Early peak of F_VRHL</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="G_HL" name="G_HL" units="mmHg_per_mL" value="0.0824">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular wall elasticity</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="H" name="H" units="per_s" value="1.3113587289620692">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Neurohumoral factor</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Heart_Rate" name="Heart_Rate" units="beats_per_min" value="79.17209427520457">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Heart rate</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="K_HLAL" name="K_HLAL" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Aortic valve regurgitation coefficient</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="K_L" name="K_L" units="dimensionless" value="0.6250445832341384">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Inotropic factor of the left ventricle</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="K_L0" name="K_L0" units="dimensionless" value="0.55">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Inotropic status of the left ventricle</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="K_VRHL" name="K_VRHL" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Mitral valve regurgitation coefficient</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="LA_PULSE" name="LA_PULSE" units="mmHg" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left atrial pulse-wave</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="MAP" name="MAP" units="mmHg" value="90.02748164314643">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Mean arterial pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_AL" name="P_AL" units="mmHg" value="89.816616158479">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systemic arterial pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_D" name="P_D" units="mmHg" value="77.95181325183808">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Diastolic blood pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_HL" name="P_HL" units="mmHg" value="9.059938828312124">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_HL_D" name="P_HL_D" units="mmHg" value="9.059938828312124">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular diastolic pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_HL_S" name="P_HL_S" units="mmHg" value="134.95074497442215">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular systolic pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_S" name="P_S" units="mmHg" value="114.17881842576315">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Systolic blood pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="P_VR" name="P_VR" units="mmHg" value="9.449914872181711">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Pulmonary venous pressure</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="SV" name="SV" units="mL" value="62.5264346835505">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular stroke volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="SV_max" name="SV_max" units="mL" value="200.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Theoretical maximum stroke volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Systole" name="Systole" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total actual systole indicator</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Systole_L" name="Systole_L" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Actual left ventricular systole indicator</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Systole_L_Exp" name="Systole_L_Exp" units="dimensionless" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Nominal left ventricular systole indicator</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Systole_Length_L" name="Systole_Length_L" units="second" value="0.2641762715088758">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Actual left ventricular systole duration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Systole_Length_L_Exp" name="Systole_Length_L_Exp" units="second" value="0.26419982493335753">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Nominal left ventricular systole duration</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="TPR" name="TPR" units="mmHg_min_per_L" value="18.186088620733987">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Total peripheral resistance</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_HL" name="V_HL" units="mL" value="88.78402724619599">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular blood volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_HL_KD" name="V_HL_KD" units="mL" value="100.4977884963808">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular end-diastolic volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="V_HL_KS" name="V_HL_KS" units="mL" value="37.97135381283031">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Left ventricular end-systolic volume</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="Y_HLAL" name="Y_HLAL" units="mL_per_s_per_mmHg" value="7.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Basic conductivity of the aortic valve and systemic arteries</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="Y_VRHL" name="Y_VRHL" units="mL_per_s_per_mmHg" value="89.63263340304434">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Conductivity of the mitral valve and pulmonary veins</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="Y_VRHL0" name="Y_VRHL0" units="mL_per_s_per_mmHg" value="57.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Basic conductivity of the mitral valve and pulmonary veins</body>
+        </notes>
+      </parameter>
+      <parameter constant="true" id="m" name="m" units="kilogram" value="70.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Body weight</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="nH" name="nH" units="dimensionless" value="0.33163443858814284">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Myocardial sympathetic inotropic sensitivity</body>
+        </notes>
+      </parameter>
+      <parameter constant="false" id="w_HL" name="w_HL" units="mL" value="0.0">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">Unstressed left ventricular volume</body>
+        </notes>
+      </parameter>
+    </listOfParameters>
+    <listOfRules>
+      <rateRule metaid="math_equation" variable="Cycle_Time">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn>1</cn>
+        </math>
+      </rateRule>
+      <assignmentRule metaid="math_equation_10" variable="F_VRHL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>valve</ci>
+            <ci>P_VR</ci>
+            <ci>P_HL</ci>
+            <ci>K_VRHL</ci>
+            <ci>Y_VRHL</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_13" variable="F_HLAL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>valve</ci>
+            <ci>P_HL</ci>
+            <ci>P_AL</ci>
+            <ci>K_HLAL</ci>
+            <apply>
+              <ci>mass_conductivity</ci>
+              <ci>Y_HLAL</ci>
+              <ci>m</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_24" variable="P_HL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <ci>Systole</ci>
+                  <ci>Systole_L</ci>
+                </apply>
+                <ci>P_AL</ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <cn>1</cn>
+                  <ci>Systole</ci>
+                </apply>
+                <ci>P_HL_D</ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci>P_HL_S</ci>
+              <ci>Systole_L</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_26" variable="Systole_L_Exp">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <piecewise>
+            <piece>
+              <cn>0</cn>
+              <apply>
+                <geq/>
+                <ci>Cycle_Time</ci>
+                <ci>Systole_Length_L_Exp</ci>
+              </apply>
+            </piece>
+            <otherwise>
+              <cn>1</cn>
+            </otherwise>
+          </piecewise>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_32" variable="Heart_Rate">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <cn>60</cn>
+            <ci>Cycle_Length</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_40" variable="P_HL_S">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci>A_5</ci>
+            <ci>DTS_L</ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule metaid="math_equation_43" variable="LA_PULSE">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>atrium_pulse</ci>
+            <ci>Cycle_Length</ci>
+            <ci>Systole_Length_L</ci>
+            <ci>P_AL</ci>
+            <ci>Cycle_Time</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_46" variable="K_L">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci>K_L0</ci>
+            <apply>
+              <times/>
+              <apply>
+                <times/>
+                <cn>0.25</cn>
+                <ci>nH</ci>
+              </apply>
+              <apply>
+                <minus/>
+                <apply>
+                  <ci>sigm</ci>
+                  <apply>
+                    <times/>
+                    <cn>20</cn>
+                    <apply>
+                      <minus/>
+                      <ci>K_L0</ci>
+                      <cn>0.4</cn>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <ci>sigm</ci>
+                  <apply>
+                    <times/>
+                    <cn>20</cn>
+                    <apply>
+                      <minus/>
+                      <ci>K_L0</ci>
+                      <cn>0.7</cn>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_48" variable="DTS_L">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>Systole_L</ci>
+            <ci>Systole_L_Exp</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_52" variable="CO">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci>SV</ci>
+              <ci>Heart_Rate</ci>
+            </apply>
+            <cn>1000</cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_64" variable="P_HL_D">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <ci>mass_elasticity</ci>
+              <ci>G_HL</ci>
+              <ci>m</ci>
+            </apply>
+            <apply>
+              <minus/>
+              <ci>V_HL</ci>
+              <ci>w_HL</ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_66" variable="Y_VRHL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci>mass_conductivity</ci>
+            <apply>
+              <plus/>
+              <ci>Y_VRHL0</ci>
+              <apply>
+                <times/>
+                <ci>A_16</ci>
+                <ci>P_VR</ci>
+              </apply>
+            </apply>
+            <ci>m</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_73" variable="TPR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci>MAP</ci>
+            <ci>CO</ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_74" variable="MAP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <ci>P_S</ci>
+              <apply>
+                <times/>
+                <cn>2</cn>
+                <ci>P_D</ci>
+              </apply>
+            </apply>
+            <cn>3</cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule metaid="math_equation_75" variable="EF">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <ci>SV</ci>
+              <ci>V_HL_KD</ci>
+            </apply>
+            <cn>100</cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule metaid="math_equation_81" variable="V_HL">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci>F_VRHL</ci>
+            <ci>F_HLAL</ci>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+    <listOfEvents>
+      <event id="math_event_0" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <and/>
+              <apply>
+                <lt/>
+                <ci>V_HL</ci>
+                <ci>V_HL_KS</ci>
+              </apply>
+              <apply>
+                <eq/>
+                <ci>Systole_L</ci>
+                <cn>1</cn>
+              </apply>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="Systole_L">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <cn>0</cn>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="Systole_Length_L">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <ci>Cycle_Time</ci>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="P_S">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <ci>P_AL</ci>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="math_event_3" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <ci>Cycle_Time</ci>
+              <ci>Cycle_Length</ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="Cycle_Time">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <cn>0</cn>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="V_HL_KD">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <ci>V_HL</ci>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="V_HL_KS">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <minus/>
+                <ci>V_HL</ci>
+                <apply>
+                  <times/>
+                  <apply>
+                    <times/>
+                    <ci>K_L</ci>
+                    <ci>SV_max</ci>
+                  </apply>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <ci>sigm</ci>
+                      <apply>
+                        <times/>
+                        <cn>0.03</cn>
+                        <apply>
+                          <minus/>
+                          <apply>
+                            <minus/>
+                            <ci>V_HL</ci>
+                            <ci>FS_threshold</ci>
+                          </apply>
+                          <cn>80</cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <ci>sigm</ci>
+                      <apply>
+                        <times/>
+                        <cn>0.03</cn>
+                        <apply>
+                          <minus/>
+                          <apply>
+                            <minus/>
+                            <ci>V_HL</ci>
+                            <ci>FS_threshold</ci>
+                          </apply>
+                          <cn>260</cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="Systole_Length_L_Exp">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <apply>
+                  <divide/>
+                  <cn>0.25</cn>
+                  <ci>H</ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn>0.2</cn>
+                  <apply>
+                    <minus/>
+                    <cn>1</cn>
+                    <ci>K_L</ci>
+                  </apply>
+                </apply>
+              </apply>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="Systole_L">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <cn>1</cn>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="Systole_Length_L">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <apply>
+                  <divide/>
+                  <cn>0.25</cn>
+                  <ci>H</ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn>0.2</cn>
+                  <apply>
+                    <minus/>
+                    <cn>1</cn>
+                    <ci>K_L</ci>
+                  </apply>
+                </apply>
+              </apply>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="P_D">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <ci>P_AL</ci>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="SV">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <times/>
+                <apply>
+                  <times/>
+                  <ci>K_L</ci>
+                  <ci>SV_max</ci>
+                </apply>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <ci>sigm</ci>
+                    <apply>
+                      <times/>
+                      <cn>0.03</cn>
+                      <apply>
+                        <minus/>
+                        <apply>
+                          <minus/>
+                          <ci>V_HL</ci>
+                          <ci>FS_threshold</ci>
+                        </apply>
+                        <cn>80</cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <ci>sigm</ci>
+                    <apply>
+                      <times/>
+                      <cn>0.03</cn>
+                      <apply>
+                        <minus/>
+                        <apply>
+                          <minus/>
+                          <ci>V_HL</ci>
+                          <ci>FS_threshold</ci>
+                        </apply>
+                        <cn>260</cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="Cycle_Length">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <divide/>
+                <cn>1</cn>
+                <ci>H</ci>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="math_event_4" useValuesFromTriggerTime="false">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <gt/>
+              <ci>P_VR</ci>
+              <ci>P_HL</ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="F_VRHL_ep">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <ci>F_VRHL</ci>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="math_event_5" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <gt/>
+              <ci>Cycle_Time</ci>
+              <apply>
+                <minus/>
+                <ci>Cycle_Length</ci>
+                <apply>
+                  <times/>
+                  <cn>0.2</cn>
+                  <apply>
+                    <minus/>
+                    <ci>Cycle_Length</ci>
+                    <ci>Systole_Length_L</ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="F_VRHL_ap">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <ci>F_VRHL</ci>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="math_event_8" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <eq/>
+              <ci>Systole</ci>
+              <cn>1</cn>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="F_HLAL_p">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <ci>F_HLAL</ci>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+    </listOfEvents>
+    <comp:listOfPorts>
+      <comp:port comp:id="CO_port" comp:idRef="CO"/>
+      <comp:port comp:id="Cycle_Length_port" comp:idRef="Cycle_Length"/>
+      <comp:port comp:id="F_HLAL_port" comp:idRef="F_HLAL"/>
+      <comp:port comp:id="F_VRHL_port" comp:idRef="F_VRHL"/>
+      <comp:port comp:id="H_port" comp:idRef="H"/>
+      <comp:port comp:id="LA_PULSE_port" comp:idRef="LA_PULSE"/>
+      <comp:port comp:id="MAP_port" comp:idRef="MAP"/>
+      <comp:port comp:id="P_AL_port" comp:idRef="P_AL"/>
+      <comp:port comp:id="P_VR_port" comp:idRef="P_VR"/>
+      <comp:port comp:id="Systole_L_port" comp:idRef="Systole_L"/>
+      <comp:port comp:id="Systole_port" comp:idRef="Systole"/>
+      <comp:port comp:id="V_HL_port" comp:idRef="V_HL"/>
+      <comp:port comp:id="nH_port" comp:idRef="nH"/>
+    </comp:listOfPorts>
+  </model>
+</sbml>
