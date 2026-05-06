@@ -33,9 +33,14 @@ desktop.ini
 # (results/*.png, *.csv, *.json, *.md are intentionally tracked)
 # Only exclude large / generated / sensitive files below.
 
-# SBML model file (large; downloaded via src/download_model.py)
-data/CVS model flat.xml
-data/*.xml
+# SBML model files are small (<500 KB) and included in the repo.
+# Only exclude empty placeholder / simulation artefacts from BioUML/COPASI:
+data/BioUML_simulation.csv
+data/BioUML_simulation.png
+data/COPASI_simulation.csv
+data/COPASI_simulation.png
+data/Tellurium_simulation.png
+data/CVS\ model.png
 
 # Simulation trajectory CSVs that are large or transient
 # (sweep summary and calibrated trajectory CSVs are kept)
